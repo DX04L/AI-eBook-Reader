@@ -6,8 +6,9 @@
 - [x] Source fork and push permission verified.
 - [x] Existing Web E2E suite and build scripts identified and reused.
 - [x] Isolated CI workflow committed.
-- [ ] Confirm Actions enabled and execution result (push run query initially returned none; fork Actions can be disabled).
-- [ ] Verify build, upstream tests and logs against exact commit; no passing result yet.
+- [x] Actions enabled and run started: https://github.com/DX04L/AI-eBook-Reader/actions/runs/47538513122.
+- [x] First build: checkout, submodules, Node/pnpm setup, frozen dependencies, PDF vendors, Web build and Chromium install all succeeded for CI commit a54bf16663cbe5b20e7735cca09deb5ee6f8e58f (run 47538513122, job 145731259555).
+- [ ] Upstream Playwright tests running; pass count and final result not yet available.
 - [ ] Add mobile viewport tests and multi-format acceptance fixtures for gaps in upstream coverage.
 - [ ] Independently verify local-only import, library, EPUB/PDF and other formats, resume, annotations, font settings, navigation, and external traffic. No real books or accounts in CI.
 - [ ] Establish preview deployment after security/architecture review (Next.js Web is not a plain static Pages site). No cloud billing or production deployment authorized.
@@ -15,4 +16,4 @@
 - [ ] Universal import with authorized DRM compatibility only; see Ideas Incubator.
 Canonical requirements: https://github.com/DX04L/ideas-incubator/blob/main/apps/ai-ebook-reader/TODO.md
 Actions: https://github.com/DX04L/AI-eBook-Reader/actions
-Next: enable Actions if disabled, then run/retrigger isolated workflow, inspect results before UI changes.
+Next: inspect first Playwright result, then fix only evidenced problems; prepare isolated local preview and independent Worker deployment; do not deploy inherited upstream configuration.
