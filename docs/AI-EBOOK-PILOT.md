@@ -21,10 +21,17 @@ Next: validate isolated Cloudflare package; no deployment before account authori
 ## 2026-12-06 Cloudflare pilot preparation
 - [x] Added isolated wrangler.pilot.toml and open-next.pilot.config.ts; no official domains, scheduled worker, R2/KV, voice or analytics binding. Placeholder .invalid service endpoints do not constitute a complete privacy audit.
 - [x] Added package check workflow .github/workflows/pilot-cloudflare-check.yml at 8dadf8cf6218a2abc4cdba6588692f587c0fc60c. Disposable CI checkout copies isolated configuration over upstream config, builds and runs Wrangler dry-run only, without secrets or uploads.
-- [ ] Cloudflare package check result; actual Worker deployment and guest network/privacy audit remain pending. No deployment account access has been established. Do not use real books or sign in yet.
+- [x] Cloudflare package check run 47540318407, job 145736894253 succeeded. OpenNext build and Wrangler dry-run passed; uncompressed 43242.94 KiB, gzip 9813.79 KiB; current Cloudflare limit 64 MiB uncompressed both plans (2026-09-04 change). https://developers.cloudflare.com/changelog/post/2026-09-04-increased-worker-size-limit/
+- [ ] Actual deployment and guest privacy audit pending. Do not use real books or sign in yet.
 
 ## Deployment authorization (2026-12-06)
-- [x] Created .github/workflows/pilot-deploy.yml (e946224672406670bca7996cc589526b941d2fea). Only a new explicit authorized request at pilot/deploy-request.json on pilot/web-baseline can trigger deployment; file has NOT been created. Build and dry-run precede deploy. Credentials are passed only to deploy step via Actions secrets, and must never be committed or pasted into chat.
-- [ ] Owner action: add repository Actions secrets CLOUDFLARE_API_TOKEN (Cloudflare Edit Cloudflare Workers template restricted to the intended account) and CLOUDFLARE_ACCOUNT_ID. Do not grant other repositories access or reuse a broad account token. If a workers.dev subdomain is not active, enable it in Cloudflare dashboard. No paid plan activation without approval.
-- [ ] Once authorization confirmed and dry-run passes, create explicit deploy request, inspect resulting URL and verify guest pilot with public/synthetic test books only; privacy audit remains before real books or sign-in.
-- References: https://developers.cloudflare.com/workers/ci-cd/external-cicd/github-actions/ ; https://developers.cloudflare.com/workers/platform/limits/ . No deployment attempted yet.
+- [x] Created .github/workflows/pilot-deploy.yml (e946224672406670bca7996cc589526b941d2fea). Only a new explicit authorized request at pilot/deploy-request.json on pilot/web-baseline can trigger deployment; file was subsequently created with explicit user authorization (see below). Build and dry-run precede deploy. Credentials are passed only to deploy step via Actions secrets, and must never be committed or pasted into chat.
+- [x] Owner reported adding repository Actions secrets CLOUDFLARE_API_TOKEN (Cloudflare Edit Cloudflare Workers template restricted to the intended account) and CLOUDFLARE_ACCOUNT_ID. Do not grant other repositories access or reuse a broad account token. If a workers.dev subdomain is not active, enable it in Cloudflare dashboard. No paid plan activation without approval.
+- [x] Authorized request created in commit 8933cec994cc86ce07eddc3b9f8071040d998509; deployment run 47542795676 started. Secrets presence reported by owner; actual API token validity awaits deployment.
+- [ ] Inspect deployed URL, verify guest pilot with public/synthetic test books only; privacy audit remains before real books or sign-in.
+- References: https://developers.cloudflare.com/workers/ci-cd/external-cicd/github-actions/ ; https://developers.cloudflare.com/workers/platform/limits/ . Deployment workflow has started; result pending.
+
+## 2026-12-06 Deployment and acceptance follow-up
+- Added mobile 390x844 EPUB and synthetic PDF browser tests (commit 345b6d112881e2e16d8a0011bd05f2a2836cf59a; test run 47542861394). Not yet passed. No real books, no account, no product changes.
+- Deployment run: https://github.com/DX04L/AI-eBook-Reader/actions/runs/47542795676
+- Extended tests: https://github.com/DX04L/AI-eBook-Reader/actions/runs/47542861394
