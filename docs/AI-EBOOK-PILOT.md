@@ -35,3 +35,8 @@ Next: validate isolated Cloudflare package; no deployment before account authori
 - Added mobile 390x844 EPUB and synthetic PDF browser tests (commit 345b6d112881e2e16d8a0011bd05f2a2836cf59a; test run 47542861394). Not yet passed. No real books, no account, no product changes.
 - Deployment run: https://github.com/DX04L/AI-eBook-Reader/actions/runs/47542795676
 - Extended tests: https://github.com/DX04L/AI-eBook-Reader/actions/runs/47542861394
+
+## Guest browser isolation acceptance (2026-12-06)
+- [x] Added e2e/tests/pilot-guest-isolation.spec.ts (commit 2a1fcb1dfeb149af2c6b04ab80c28a88adffb6a6). Test blocks external HTTP(S) and same-origin write requests, disables service workers, imports public-domain EPUB, jumps chapters, reloads library and reopens the book. Reports only blocked origins and request method/path. It does not claim server-side egress or untested features are safe.
+- [ ] New baseline run 47543179619 includes mobile/PDF and guest isolation; prior run 47542861394 may be superseded by concurrency. Check latest final result and correct evidenced failures, not merely retry.
+- [ ] Authorized deploy run 47542795676 still compiling at last check. Verify actual deployment URL from its logs. No user action needed unless account authorization, hosting limit, or real-device test requires it.
