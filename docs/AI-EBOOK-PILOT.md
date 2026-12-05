@@ -40,3 +40,8 @@ Next: validate isolated Cloudflare package; no deployment before account authori
 - [x] Added e2e/tests/pilot-guest-isolation.spec.ts (commit 2a1fcb1dfeb149af2c6b04ab80c28a88adffb6a6). Test blocks external HTTP(S) and same-origin write requests, disables service workers, imports public-domain EPUB, jumps chapters, reloads library and reopens the book. Reports only blocked origins and request method/path. It does not claim server-side egress or untested features are safe.
 - [ ] New baseline run 47543179619 includes mobile/PDF and guest isolation; prior run 47542861394 may be superseded by concurrency. Check latest final result and correct evidenced failures, not merely retry.
 - [ ] Authorized deploy run 47542795676 still compiling at last check. Verify actual deployment URL from its logs. No user action needed unless account authorization, hosting limit, or real-device test requires it.
+
+## 2026-12-06 00:39 Taipei — Deployment succeeded / 部署成功
+- [x] Authorized run 47542795676, job 145744615883, all steps succeeded. Wrangler deployed at 00:39:14 Taipei; version 3c473931-b432-4d0b-9868-f4647d2042b2. Actual log URL: https://ai-ebook-reader-pilot.darren710404.workers.dev
+- [ ] Direct web retrieval could not access /library; this is not proof of a site outage. Added isolated live HTTP/Chromium smoke workflow .github/workflows/pilot-live-smoke.yml, commit 5f85b48b5a0614bd998cf7953cc241db723f305c, to test deployed guest EPUB/PDF/mobile and isolation without credentials. Await run registration/results.
+- [ ] Latest local baseline run 47543179619 still building. No real books, login, paid activation or changes to application main. Do not declare real-device or privacy acceptance complete yet.
