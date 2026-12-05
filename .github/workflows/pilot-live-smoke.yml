@@ -2,7 +2,7 @@ name: AI eBook Reader - deployed guest smoke
 on:
   push:
     branches: ['pilot/web-baseline']
-    paths: ['.github/workflows/pilot-live-smoke.yml']
+    paths: ['.github/workflows/pilot-live-smoke.yml', 'apps/readest-app/e2e/tests/pilot-mobile-pdf.spec.ts', 'apps/readest-app/e2e/tests/pilot-guest-isolation.spec.ts']
 permissions:
   contents: read
 jobs:
