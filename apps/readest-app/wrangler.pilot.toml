@@ -1,0 +1,16 @@
+# Isolated guest-only pilot, not the upstream production configuration.
+name = "ai-ebook-reader-pilot"
+main = ".open-next/worker.js"
+compatibility_date = "2026-04-10"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+preview_urls = true
+
+[assets]
+directory = ".open-next/assets"
+binding = "ASSETS"
+
+[vars]
+SUPABASE_URL = "https://pilot-auth.invalid"
+SUPABASE_ANON_KEY = "pilot-local-placeholder-not-a-secret"
+STATS_COMPACT_ENABLED = "false"
