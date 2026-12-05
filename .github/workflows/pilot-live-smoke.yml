@@ -1,0 +1,51 @@
+name: AI eBook Reader - deployed guest smoke
+on:
+  push:
+    branches: ['pilot/web-baseline']
+    paths: ['.github/workflows/pilot-live-smoke.yml']
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          submodules: 'true'
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 24
+          cache: pnpm
+      - name: HTTP guest library check
+        run: curl --fail --silent --show-error --location --max-time 60 --output /tmp/pilot-library.html --write-out '%{http_code} %{url_effective}\n' https://ai-ebook-reader-pilot.darren710404.workers.dev/library
+      - name: Install browser test dependencies
+        working-directory: apps/readest-app
+        run: pnpm install --frozen-lockfile --prefer-offline && pnpm exec playwright install --with-deps chromium
+      - name: Run deployed guest acceptance
+        working-directory: apps/readest-app
+        run: |
+          cat > playwright.live.config.ts <<'EOF'
+          import { defineConfig, devices } from '@playwright/test';
+          export default defineConfig({
+            testDir: './e2e/tests',
+            timeout: 90000,
+            expect: { timeout: 30000 },
+            workers: 1,
+            reporter: [['list'], ['html', { open: 'never' }]],
+            use: { ...devices['Desktop Chrome'], baseURL: 'https://ai-ebook-reader-pilot.darren710404.workers.dev', trace: 'retain-on-failure', screenshot: 'only-on-failure' },
+          });
+          EOF
+          pnpm exec playwright test --config=playwright.live.config.ts pilot-guest-isolation.spec.ts pilot-mobile-pdf.spec.ts
+      - name: Save smoke evidence
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: pilot-live-smoke-report
+          path: |
+            apps/readest-app/playwright-report/
+            apps/readest-app/test-results/
+          if-no-files-found: ignore
+          retention-days: 7
