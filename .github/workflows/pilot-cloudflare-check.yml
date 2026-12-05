@@ -1,0 +1,61 @@
+name: AI eBook Reader - Cloudflare package check
+on:
+  push:
+    branches: ['pilot/web-baseline']
+    paths:
+      - '.github/workflows/pilot-cloudflare-check.yml'
+      - 'apps/readest-app/wrangler.pilot.toml'
+      - 'apps/readest-app/open-next.pilot.config.ts'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pilot-cloudflare-check-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  package:
+    if: github.repository == 'DX04L/AI-eBook-Reader'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      NEXT_PUBLIC_APP_PLATFORM: web
+      NEXT_PUBLIC_SUPABASE_URL: https://pilot-auth.invalid
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: pilot-local-placeholder-not-a-secret
+      NEXT_PUBLIC_API_BASE_URL: https://pilot-api.invalid
+      NEXT_PUBLIC_POSTHOG_HOST: https://pilot-telemetry.invalid
+      NEXT_PUBLIC_POSTHOG_KEY: pilot-local-placeholder
+      NEXT_TELEMETRY_DISABLED: '1'
+      NODE_OPTIONS: --max-old-space-size=12288
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          submodules: 'true'
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
+        with:
+          node-version: 24
+          cache: pnpm
+      - name: Install dependencies and PDF vendors
+        working-directory: apps/readest-app
+        run: pnpm install --frozen-lockfile --prefer-offline && pnpm setup-vendors
+      - name: Prepare isolated configuration in disposable checkout
+        working-directory: apps/readest-app
+        run: |
+          cp wrangler.pilot.toml wrangler.toml
+          cp open-next.pilot.config.ts open-next.config.ts
+          pnpm patch-build-webpack
+      - name: Compile Cloudflare OpenNext worker
+        working-directory: apps/readest-app
+        run: pnpm exec opennextjs-cloudflare build
+      - name: Validate worker bundle (no upload)
+        working-directory: apps/readest-app
+        run: pnpm exec wrangler deploy --dry-run --outdir .pilot-dry-run
+      - name: Record package evidence
+        working-directory: apps/readest-app
+        run: |
+          {
+            echo '## Pilot package verification'
+            echo 'No account credentials, routes, cron or upstream bindings used. No deployment requested.'
+            du -sh .open-next/assets .pilot-dry-run
+          } >> "$GITHUB_STEP_SUMMARY"
