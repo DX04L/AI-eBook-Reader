@@ -1,0 +1,53 @@
+import { writeFile } from 'node:fs/promises';
+import { expect, test } from '../fixtures/base';
+
+// Synthetic PDF fixture: no personal or copyrighted books are used.
+function makePilotPdf(): Buffer {
+  const stream = 'BT /F1 24 Tf 72 720 Td (AI eBook Reader Pilot) Tj ET\n';
+  const objects = [
+    '<< /Type /Catalog /Pages 2 0 R >>',
+    '<< /Type /Pages /Count 1 /Kids [3 0 R] >>',
+    '<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 4 0 R >> >> /Contents 5 0 R >>',
+    '<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>',
+    `<< /Length ${Buffer.byteLength(stream)} >>\nstream\n${stream}endstream`,
+  ];
+  let pdf = '%PDF-1.4\n';
+  const offsets: number[] = [];
+  objects.forEach((object, index) => {
+    offsets.push(Buffer.byteLength(pdf));
+    pdf += `${index + 1} 0 obj\n${object}\nendobj\n`;
+  });
+  const xref = Buffer.byteLength(pdf);
+  pdf += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`;
+  for (const offset of offsets) pdf += `${String(offset).padStart(10, '0')} 00000 n \n`;
+  pdf += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`;
+  return Buffer.from(pdf, 'ascii');
+}
+
+test.describe('AI eBook Reader mobile pilot', () => {
+  test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+
+  test('imports and renders EPUB in a phone-sized guest session', async ({ openBook, page }) => {
+    const reader = await openBook();
+    await expect(reader.viewer).toBeVisible();
+    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(391);
+    const bounds = await reader.viewer.boundingBox();
+    expect(bounds).not.toBeNull();
+    expect(bounds!.width).toBeLessThanOrEqual(391);
+    await reader.openTocChapter(6);
+    await expect.poll(() => reader.locationFraction()).toBeGreaterThan(0);
+    await expect(reader.viewer).toBeVisible();
+  });
+});
+
+test('imports and opens a synthetic PDF in a guest session', async ({ openBook }, testInfo) => {
+  const path = testInfo.outputPath('pilot-sample.pdf');
+  await writeFile(path, makePilotPdf());
+  const reader = await openBook(path);
+  await expect(reader.viewer).toBeVisible();
+  await expect.poll(() => reader.foliateView.evaluate((element) => {
+    const view = element as HTMLElement & { renderer?: { getContents?: () => { doc?: Document }[] } };
+    const contents = view.renderer?.getContents?.() ?? [];
+    return contents.some(({ doc }) => !!doc?.querySelector('canvas, svg, img'));
+  }), { timeout: 30_000 }).toBe(true);
+});
