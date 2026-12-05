@@ -35,8 +35,17 @@ test.describe('AI eBook Reader mobile pilot', () => {
     expect(bounds).not.toBeNull();
     expect(bounds!.width).toBeLessThanOrEqual(391);
     // Phone layout exposes TOC in the footer, not the desktop header toggle.
-    await reader.revealFooter();
-    await page.getByRole('button', { name: 'Table of Contents', exact: true }).click();
+    // Mobile disables the bottom hover strip; tap the center of the book instead.
+    const toc = page.getByRole('button', { name: 'Table of Contents', exact: true });
+    await expect.poll(() => reader.locationFraction()).toBeGreaterThanOrEqual(0);
+    if (!(await toc.boundingBox()) || !(await toc.evaluate(el => {
+      const r = el.getBoundingClientRect();
+      return r.top >= 0 && r.bottom <= window.innerHeight;
+    }))) {
+      await page.touchscreen.tap(bounds!.x + bounds!.width / 2, bounds!.y + bounds!.height / 2);
+    }
+    await expect(toc).toBeInViewport();
+    await toc.tap();
     await expect(reader.sidebar).toBeVisible();
     await reader.tocItems.nth(6).click();
     await expect.poll(() => reader.locationFraction()).toBeGreaterThan(0);
