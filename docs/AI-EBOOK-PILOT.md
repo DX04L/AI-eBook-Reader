@@ -45,3 +45,9 @@ Next: validate isolated Cloudflare package; no deployment before account authori
 - [x] Authorized run 47542795676, job 145744615883, all steps succeeded. Wrangler deployed at 00:39:14 Taipei; version 3c473931-b432-4d0b-9868-f4647d2042b2. Actual log URL: https://ai-ebook-reader-pilot.darren710404.workers.dev
 - [ ] Direct web retrieval could not access /library; this is not proof of a site outage. Added isolated live HTTP/Chromium smoke workflow .github/workflows/pilot-live-smoke.yml, commit 5f85b48b5a0614bd998cf7953cc241db723f305c, to test deployed guest EPUB/PDF/mobile and isolation without credentials. Await run registration/results.
 - [ ] Latest local baseline run 47543179619 still building. No real books, login, paid activation or changes to application main. Do not declare real-device or privacy acceptance complete yet.
+
+## 2026-12-06 01:33 Taipei — Live acceptance evidence and targeted correction
+- [x] Live smoke run 47543338831: /library HTTP 200 at actual workers.dev URL; guest EPUB import, chapter jump, reload/reopen with external browser requests and same-origin writes blocked passed; synthetic PDF rendering passed. 2 passed, 1 failed. This is not a full privacy audit.
+- Local baseline run 47543179619: 67 passed, 1 failed. Both local and live failures were mobile TOC automation waiting on hidden desktop Toggle Sidebar. Mobile NavigationBar.tsx exposes Table of Contents in footer instead.
+- [x] Corrected mobile test to reveal footer, click actual Table of Contents, assert sidebar, select chapter (2ed8d6d8592e933e64e5342643db3d071f23c849). No product code changed. Updated live workflow path triggers (7ffb3ee2e9739fc6b460c1827998dc10f723849c). New runs not yet registered at first query; verify next check, no blind retries.
+- [ ] Mobile retest and final acceptance pending; no user action yet. No private books, login, paid services or application main changes.
