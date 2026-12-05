@@ -55,3 +55,9 @@ Next: validate isolated Cloudflare package; no deployment before account authori
 ## 2026-12-06 02:20 Taipei — Mobile retest
 - Retest local run 47548544362: 67 passed, 1 failed; live run 47548548148: 2 passed, 1 failed. TOC button now resolves but is outside viewport. FooterBar.tsx explicitly disables bottom hover trigger on mobile and translates hidden footer offscreen. Prior desktop revealFooter helper is unsuitable for touch layout.
 - Changed test only (5922cc0f1a0a5eec9d9d2c854478d7220fcfc2c6): tap book center using touchscreen if TOC outside viewport, assert in viewport and tap TOC. No forced click or weakened chapter assertion. Await CI; mobile acceptance remains pending, no user action. No product deployment or private data used.
+
+## 2026-12-06 03:36 Taipei — Real-device acceptance gate
+- Deployment run 47542795676 confirmed successful; live run 47553128809 confirmed HTTP 200 at https://ai-ebook-reader-pilot.darren710404.workers.dev/library and 2/3 tests passed. Local run 47553128820: 67/68 passed.
+- Mobile TOC still outside viewport after touchscreen center tap (viewport ratio 0, all retries). This is unresolved; cannot distinguish emulator/test interaction from product defect without further evidence. Stop blind retries; no product code changes or redeploy in this run.
+- Owner real-device check: open pilot on phone, import a public-domain or synthetic EPUB, tap center to reveal controls, open TOC and select a chapter; report whether controls appear and chapter changes, with screenshot if not. Desktop/PDF optional acceptance. Do not sign in or import private books; browser isolation tests are not a full privacy audit.
+- Pilot deployment/desktop guest smoke accepted; mobile acceptance pending. No paid services or application main changes.
