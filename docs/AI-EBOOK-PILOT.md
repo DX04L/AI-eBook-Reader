@@ -51,3 +51,7 @@ Next: validate isolated Cloudflare package; no deployment before account authori
 - Local baseline run 47543179619: 67 passed, 1 failed. Both local and live failures were mobile TOC automation waiting on hidden desktop Toggle Sidebar. Mobile NavigationBar.tsx exposes Table of Contents in footer instead.
 - [x] Corrected mobile test to reveal footer, click actual Table of Contents, assert sidebar, select chapter (2ed8d6d8592e933e64e5342643db3d071f23c849). No product code changed. Updated live workflow path triggers (7ffb3ee2e9739fc6b460c1827998dc10f723849c). New runs not yet registered at first query; verify next check, no blind retries.
 - [ ] Mobile retest and final acceptance pending; no user action yet. No private books, login, paid services or application main changes.
+
+## 2026-12-06 02:20 Taipei — Mobile retest
+- Retest local run 47548544362: 67 passed, 1 failed; live run 47548548148: 2 passed, 1 failed. TOC button now resolves but is outside viewport. FooterBar.tsx explicitly disables bottom hover trigger on mobile and translates hidden footer offscreen. Prior desktop revealFooter helper is unsuitable for touch layout.
+- Changed test only (5922cc0f1a0a5eec9d9d2c854478d7220fcfc2c6): tap book center using touchscreen if TOC outside viewport, assert in viewport and tap TOC. No forced click or weakened chapter assertion. Await CI; mobile acceptance remains pending, no user action. No product deployment or private data used.
