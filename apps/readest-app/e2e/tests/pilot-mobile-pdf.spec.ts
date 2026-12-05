@@ -34,7 +34,11 @@ test.describe('AI eBook Reader mobile pilot', () => {
     const bounds = await reader.viewer.boundingBox();
     expect(bounds).not.toBeNull();
     expect(bounds!.width).toBeLessThanOrEqual(391);
-    await reader.openTocChapter(6);
+    // Phone layout exposes TOC in the footer, not the desktop header toggle.
+    await reader.revealFooter();
+    await page.getByRole('button', { name: 'Table of Contents', exact: true }).click();
+    await expect(reader.sidebar).toBeVisible();
+    await reader.tocItems.nth(6).click();
     await expect.poll(() => reader.locationFraction()).toBeGreaterThan(0);
     await expect(reader.viewer).toBeVisible();
   });
