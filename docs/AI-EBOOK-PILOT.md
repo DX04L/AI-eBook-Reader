@@ -79,3 +79,5 @@ Owner approved the selection-based reading helper: any selectable word/sentence 
 - Reader toolbar and selection panel now expose Pinky-L 閱讀助手. Versioned first-use introduction is vendored from Shared Engines@d76352ee9c43201fd317328cd580acb371293103. Try/skip acknowledge the version; later defers until next reader entry.
 - Explicit consent before LF iframe loads; maximum 320 characters of selected text only, using exact-origin postMessage to https://linfamily.pages.dev/pinky/. No book ID, title, location or full book transmitted. LF authorized account and existing AI provider are required; no new eBook secret, no anonymous access. Direct external fallback does not transfer selection.
 - Independent Cloudflare package check extended to main changes for the assistant, no deploy-request change. TypeScript/build, real browser, LF auth, speech, embedded login and deployment remain pending until check results; do not label as live.
+
+- Pinky-L introduction now only offers 下次再提醒 / 我知道了; neither opens the assistant or navigates. Existing acknowledgement keys retained. No pilot deployment requested by this edit.

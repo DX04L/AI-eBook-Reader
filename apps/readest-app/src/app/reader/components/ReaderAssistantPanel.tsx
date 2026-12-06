@@ -14,7 +14,7 @@ import {
 const PINKY_ORIGIN = 'https://linfamily.pages.dev';
 const PINKY_URL = PINKY_ORIGIN + '/pinky/';
 const PILOT_ORIGIN = 'https://ai-ebook-reader-pilot.darren710404.workers.dev';
-type PinkyIntro = { show: (options: { app: string; version: string; role: string; description: string; onTry: () => void }) => boolean };
+type PinkyIntro = { show: (options: { app: string; version: string; role: string; description: string }) => boolean };
 
 export default function ReaderAssistantPanel({
   bookKey,
@@ -35,7 +35,6 @@ export default function ReaderAssistantPanel({
     (window as Window & { PinkyLIntro?: PinkyIntro }).PinkyLIntro?.show({
       app: 'ebook-reader', version: '20261206-1', role: '閱讀助手',
       description: '在閱讀頁反白詞語或句子，選 Pinky-L，就能解釋、翻譯、追問和語音朗讀。只有確認後才會分享選取文字。',
-      onTry: openPanel,
     });
   };
   const sendSelection = () => {
