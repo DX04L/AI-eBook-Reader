@@ -51,6 +51,21 @@ test.describe('AI eBook Reader mobile pilot', () => {
     await reader.tocItems.nth(6).click();
     await expect.poll(() => reader.locationFraction()).toBeGreaterThan(0);
     await expect(reader.viewer).toBeVisible();
+
+    const chapterPosition = await reader.locationFraction();
+    const cdp = await page.context().newCDPSession(page);
+    await cdp.send('Input.dispatchTouchEvent', {
+      type: 'touchStart',
+      touchPoints: [{ x: 328, y: 390 }],
+    });
+    for (const x of [302, 275, 239, 195, 147, 89, 54]) {
+      await cdp.send('Input.dispatchTouchEvent', {
+        type: 'touchMove',
+        touchPoints: [{ x, y: 390 }],
+      });
+    }
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await expect.poll(() => reader.locationFraction()).toBeGreaterThan(chapterPosition);
   });
 });
 
