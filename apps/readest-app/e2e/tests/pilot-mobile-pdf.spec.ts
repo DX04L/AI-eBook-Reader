@@ -39,6 +39,9 @@ test.describe('AI eBook Reader mobile pilot', () => {
     // Core phone navigation is reachable without a gesture to reveal chrome.
     const toc = page.getByRole('button', { name: 'Table of Contents', exact: true });
     await expect(toc).toBeInViewport();
+    await expect(
+      reader.footerBar.getByRole('slider', { name: 'Jump to Location' }),
+    ).toBeInViewport();
     await page.getByRole('button', { name: 'AI Assistant', exact: true }).tap();
     const assistant = page.getByRole('dialog', { name: 'AI Assistant' });
     await expect(assistant.getByText('Assistant is not connected.')).toBeVisible();
@@ -69,4 +72,21 @@ test('imports and opens a synthetic PDF in a guest session', async ({ openBook }
       { timeout: 30_000 },
     )
     .toBe(true);
+});
+
+test('hands selected book text to the disconnected assistant and clears it on close', async ({
+  page,
+  openBook,
+}) => {
+  const reader = await openBook();
+  await reader.selectText();
+  await reader.popupTool('AI Assistant').click();
+
+  const assistant = page.getByRole('dialog', { name: 'AI Assistant' });
+  await expect(assistant.locator('blockquote')).not.toBeEmpty();
+  await expect(assistant.getByRole('status')).toHaveText('Assistant is not connected.');
+  await assistant.getByRole('button', { name: 'Close' }).click();
+
+  await page.getByRole('button', { name: 'AI Assistant', exact: true }).click();
+  await expect(assistant.locator('blockquote')).toHaveCount(0);
 });

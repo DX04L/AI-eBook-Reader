@@ -270,6 +270,7 @@ const FooterBar: React.FC<FooterBarProps> = ({
     progressFraction,
     navigationHandlers,
     forceMobileLayout,
+    pinned,
     onSetActionTab: handleSetActionTab,
     onSpeakText: handleSpeakText,
   };
@@ -344,8 +345,8 @@ const FooterBar: React.FC<FooterBarProps> = ({
         }
         onMouseLeave={() => window.innerWidth >= 640 && setHoveredBookKey('')}
       >
-        <MobileFooterBar {...commonProps} />
         <DesktopFooterBar {...commonProps} />
+        <MobileFooterBar {...commonProps} />
       </div>
       {isVisible && needHorizontalScroll && (
         <div className='bg-base-100 pointer-events-none absolute bottom-0 start-0 hidden h-[17px] w-full sm:block' />

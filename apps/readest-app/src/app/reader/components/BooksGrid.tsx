@@ -266,7 +266,7 @@ const BookCellInner: React.FC<BookCellProps> = ({
         ref={slideRef}
         className={clsx(
           'bg-base-100 absolute inset-x-0',
-          readerChromePinned ? 'top-11 bottom-16 sm:bottom-[52px]' : 'inset-y-0',
+          readerChromePinned ? 'top-11 bottom-24 sm:bottom-[52px]' : 'inset-y-0',
         )}
       >
         <FoliateViewer

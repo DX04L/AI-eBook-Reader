@@ -64,3 +64,13 @@ Next: validate isolated Cloudflare package; no deployment before account authori
 
 ## 2026-12-06 — Reading AI assistant UX requirement
 Owner approved the selection-based reading helper: any selectable word/sentence → explain or translate → same popup for successive text or microphone questions, visible text replies, per-answer speech and optional auto-read. Fixed glossary is optional; arbitrary selection must work. Use provider-neutral LLM/STT/TTS interfaces; Gemini is the first LLM adapter, not a permanent dependency. Do not alter upstream import/reader engines or send private book context without consent. LF Christmas reading is the isolated UX prototype ([commit db66adf](https://github.com/DX04L/LinFamily/commit/db66adf0c569c71873894d07bb1d3e593b5846ad)); syntax checked only, actual speech/AI/mobile acceptance pending. Full specification: https://github.com/DX04L/ideas-incubator/blob/main/apps/ai-ebook-reader/TODO.md . This feature is planned for Readest UI, not yet implemented in this repository. No change to pilot deployment or application main.
+
+## 2026-12-06 Web reader UI continuation
+
+- Google Play Books informs navigation and display groupings. The visual design uses Readest components and themes.
+- The Web reader reserves space for the toolbar and progress controls. Fullscreen uses the existing reveal controls. Book content, file import, notes, bookmarks and persistence remain on Readest's existing paths.
+- The desktop search, contents and display controls reuse existing panels. The phone footer provides direct access to the table of contents and progress. EPUB opens the Font tab and fixed-layout books open Layout.
+- The Assistant panel accepts a reading selection from the annotation toolbar and clears it on close. The version 1 adapter is a provisional provider-neutral contract with explicit content sharing consent. It carries source, document, chapter, location, selection, action and conversation context. The pilot has no configured adapter.
+- The Worker remains a guest pilot. The existing Google entry uses Supabase Auth and the production OAuth return uses the configured API base plus /auth/callback. Before enabling sign-in, identify a dedicated backend, use the pilot origin for the Web callback, configure Google OAuth and verify account isolation for stored books, notes and progress on the same browser and across sessions.
+- Existing Web page turn styles depend on browser support. Web exposes Push and, on supported engines, Slide and Page Curl. The upstream Flip setting exposes a distinct effect on native clients and maps to Curl on Web.
+- The rollout requires a fresh explicit request on main after verification. Previous known Worker version: 3c473931-b432-4d0b-9868-f4647d2042b2.

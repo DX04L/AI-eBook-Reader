@@ -53,6 +53,8 @@ const SideBar = ({}) => {
     isMobile ? false : settings.globalReadSettings.isSideBarPinned,
   );
 
+  const opensAtEnd = appService?.appPlatform === 'web' && !isMobile && !isSideBarPinned;
+
   const onSearchEvent = async (event: CustomEvent) => {
     const { term, bookKey } = event.detail;
     setSideBarVisible(true);
@@ -116,7 +118,7 @@ const SideBar = ({}) => {
 
   const { handleResizeStart: handleHorizontalDragStart, handleResizeKeyDown: handleDragKeyDown } =
     usePanelResize({
-      side: 'start',
+      side: opensAtEnd ? 'end' : 'start',
       minWidth: MIN_SIDEBAR_WIDTH,
       maxWidth: MAX_SIDEBAR_WIDTH,
       getWidth: getSideBarWidth,
@@ -201,9 +203,9 @@ const SideBar = ({}) => {
   }
   const { book, bookDoc } = bookData;
   const languageDir = getBookDirFromLanguage(bookDoc.metadata.language);
-  // The panel takes the book's `dir`, but its screen edge follows the UI: the
-  // left, or the right in an RTL UI.
+  // The panel takes the book's direction. Its screen edge follows the UI.
   const uiRtl = getDirFromUILanguage() === 'rtl';
+  const panelOnRight = opensAtEnd ? !uiRtl : uiRtl;
   // On the annotations tab the header search icon drives the annotation
   // search in the toolbar instead of the in-book text search.
   const isAnnotationsTab = bookConfig?.viewSettings?.sideBarTab === 'annotations';
@@ -228,7 +230,8 @@ const SideBar = ({}) => {
               : 'rounded-window-top-left rounded-window-bottom-left'),
           isSideBarPinned ? 'z-20' : 'z-[45] shadow-2xl',
           // Physical edge: the rule faces the page whatever the book's `dir`.
-          viewSettings?.isEink && clsx('border-base-content', uiRtl ? 'border-l' : 'border-r'),
+          viewSettings?.isEink &&
+            clsx('border-base-content', panelOnRight ? 'border-l' : 'border-r'),
         )}
         role='navigation'
         aria-label={_('Sidebar')}
@@ -237,6 +240,7 @@ const SideBar = ({}) => {
           width: isMobile ? '100%' : `${sideBarWidth}`,
           maxWidth: isMobile ? '100%' : `${MAX_SIDEBAR_WIDTH * 100}%`,
           position: isMobile ? 'fixed' : isSideBarPinned ? 'relative' : 'absolute',
+          ...(opensAtEnd ? (panelOnRight ? { right: 0 } : { left: 0 }) : {}),
           paddingTop: `${getPanelTopInset({
             isMobile,
             isFullHeightInMobile,
@@ -250,7 +254,7 @@ const SideBar = ({}) => {
             safeAreaInsets,
             isIPhoneDuo,
             isMobile,
-            uiRtl ? 'right' : 'left',
+            panelOnRight ? 'right' : 'left',
           ),
         }}
       >
@@ -268,7 +272,7 @@ const SideBar = ({}) => {
         <div
           className={clsx(
             'drag-bar absolute top-0 h-full w-0.5 cursor-col-resize bg-transparent p-1',
-            uiRtl ? '-left-2' : '-right-2',
+            panelOnRight ? '-left-2' : '-right-2',
             isMobile && 'hidden',
           )}
           role='slider'

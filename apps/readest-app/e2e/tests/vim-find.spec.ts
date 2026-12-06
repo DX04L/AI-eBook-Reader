@@ -83,6 +83,7 @@ test.describe('Vim find', () => {
   test('/ selects the first match and shows the match count', async ({ openBook, page }) => {
     const reader = await openBook();
 
+    const chromeRevealed = await reader.isHeaderRevealed();
     await find(page, 'Alice');
 
     await expect.poll(() => selectedText(page)).toBe('Alice');
@@ -91,7 +92,7 @@ test.describe('Vim find', () => {
     await expect(page.locator('.vim-command-line')).toContainText(/\[1\/\d+\]/);
     // The Enter that ran the search isn't also Toggle Toolbar, which would
     // raise the bars and put the keys on a footer button.
-    expect(await reader.isHeaderRevealed()).toBe(false);
+    expect(await reader.isHeaderRevealed()).toBe(chromeRevealed);
     expect(await page.evaluate(() => !!document.activeElement?.closest('.footer-bar'))).toBe(false);
   });
 

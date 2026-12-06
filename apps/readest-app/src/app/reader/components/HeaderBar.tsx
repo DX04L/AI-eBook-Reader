@@ -399,9 +399,14 @@ const HeaderBar: React.FC<HeaderBarProps> = ({
               <Button
                 icon={<LuSearch size={iconSize18} />}
                 label={_('Search in Book')}
-                onClick={() =>
-                  void eventDispatcher.dispatch('search-term', { bookKey, term: null })
-                }
+                onClick={() => {
+                  const { getConfig, setConfig } = useBookDataStore.getState();
+                  const current = getConfig(bookKey)?.viewSettings;
+                  if (current?.sideBarTab === 'annotations') {
+                    setConfig(bookKey, { viewSettings: { ...current, sideBarTab: 'toc' } });
+                  }
+                  void eventDispatcher.dispatch('search-term', { bookKey, term: null });
+                }}
               />
               <Button
                 icon={<LuType size={iconSize18} />}

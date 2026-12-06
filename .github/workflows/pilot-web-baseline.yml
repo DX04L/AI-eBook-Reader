@@ -20,6 +20,10 @@ jobs:
     if: github.repository == 'DX04L/AI-eBook-Reader'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [unit, browser]
     env:
       NEXT_PUBLIC_SUPABASE_URL: http://127.0.0.1:54321
       NEXT_PUBLIC_SUPABASE_ANON_KEY: pilot-local-placeholder-not-a-secret
@@ -41,22 +45,27 @@ jobs:
         working-directory: apps/readest-app
         run: pnpm install --frozen-lockfile --prefer-offline && pnpm setup-vendors
       - name: Lint and typecheck
+        if: matrix.lane == 'unit'
         working-directory: apps/readest-app
         run: pnpm lint
       - name: Run unit tests
+        if: matrix.lane == 'unit'
         working-directory: apps/readest-app
         run: pnpm test --run
       - name: Build web baseline
+        if: matrix.lane == 'browser'
         working-directory: apps/readest-app
         run: pnpm build-web
       - name: Install Chromium
+        if: matrix.lane == 'browser'
         working-directory: apps/readest-app
         run: pnpm exec playwright install --with-deps chromium
       - name: Run upstream unauthenticated browser tests
+        if: matrix.lane == 'browser'
         working-directory: apps/readest-app
         run: pnpm test:e2e:web --workers=2
       - name: Save Playwright evidence
-        if: always()
+        if: always() && matrix.lane == 'browser'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         with:
           name: pilot-playwright-report
