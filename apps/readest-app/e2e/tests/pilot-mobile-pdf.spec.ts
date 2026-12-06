@@ -30,21 +30,19 @@ test.describe('AI eBook Reader mobile pilot', () => {
   test('imports and renders EPUB in a phone-sized guest session', async ({ openBook, page }) => {
     const reader = await openBook();
     await expect(reader.viewer).toBeVisible();
-    await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(391);
+    await expect
+      .poll(() => page.evaluate(() => document.documentElement.scrollWidth))
+      .toBeLessThanOrEqual(391);
     const bounds = await reader.viewer.boundingBox();
     expect(bounds).not.toBeNull();
     expect(bounds!.width).toBeLessThanOrEqual(391);
-    // Phone layout exposes TOC in the footer, not the desktop header toggle.
-    // Mobile disables the bottom hover strip; tap the center of the book instead.
+    // Core phone navigation is reachable without a gesture to reveal chrome.
     const toc = page.getByRole('button', { name: 'Table of Contents', exact: true });
-    await expect.poll(() => reader.locationFraction()).toBeGreaterThanOrEqual(0);
-    if (!(await toc.boundingBox()) || !(await toc.evaluate(el => {
-      const r = el.getBoundingClientRect();
-      return r.top >= 0 && r.bottom <= window.innerHeight;
-    }))) {
-      await page.touchscreen.tap(bounds!.x + bounds!.width / 2, bounds!.y + bounds!.height / 2);
-    }
     await expect(toc).toBeInViewport();
+    await page.getByRole('button', { name: 'AI Assistant', exact: true }).tap();
+    const assistant = page.getByRole('dialog', { name: 'AI Assistant' });
+    await expect(assistant.getByText('Assistant is not connected.')).toBeVisible();
+    await assistant.getByRole('button', { name: 'Close' }).tap();
     await toc.tap();
     await expect(reader.sidebar).toBeVisible();
     await reader.tocItems.nth(6).click();
@@ -58,9 +56,17 @@ test('imports and opens a synthetic PDF in a guest session', async ({ openBook }
   await writeFile(path, makePilotPdf());
   const reader = await openBook(path);
   await expect(reader.viewer).toBeVisible();
-  await expect.poll(() => reader.foliateView.evaluate((element) => {
-    const view = element as HTMLElement & { renderer?: { getContents?: () => { doc?: Document }[] } };
-    const contents = view.renderer?.getContents?.() ?? [];
-    return contents.some(({ doc }) => !!doc?.querySelector('canvas, svg, img'));
-  }), { timeout: 30_000 }).toBe(true);
+  await expect
+    .poll(
+      () =>
+        reader.foliateView.evaluate((element) => {
+          const view = element as HTMLElement & {
+            renderer?: { getContents?: () => { doc?: Document }[] };
+          };
+          const contents = view.renderer?.getContents?.() ?? [];
+          return contents.some(({ doc }) => !!doc?.querySelector('canvas, svg, img'));
+        }),
+      { timeout: 30_000 },
+    )
+    .toBe(true);
 });

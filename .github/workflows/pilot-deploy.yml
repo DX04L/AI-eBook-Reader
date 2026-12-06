@@ -1,9 +1,9 @@
 name: AI eBook Reader - Authorized pilot deployment
-# Only an explicit change to the request file on this pilot branch triggers a deploy.
+# Only an explicit change to the request file on main triggers a deploy.
 # Adding this workflow alone must not deploy. No production site or custom domain.
 on:
   push:
-    branches: ['pilot/web-baseline']
+    branches: ['main']
     paths: ['pilot/deploy-request.json']
 permissions:
   contents: read
@@ -12,7 +12,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   deploy:
-    if: github.repository == 'DX04L/AI-eBook-Reader' && github.ref == 'refs/heads/pilot/web-baseline'
+    if: github.repository == 'DX04L/AI-eBook-Reader' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:

@@ -1,17 +1,20 @@
 name: AI eBook Reader - deployed guest smoke
 on:
-  push:
-    branches: ['pilot/web-baseline']
-    paths: ['.github/workflows/pilot-live-smoke.yml', 'apps/readest-app/e2e/tests/pilot-mobile-pdf.spec.ts', 'apps/readest-app/e2e/tests/pilot-guest-isolation.spec.ts']
+  workflow_run:
+    workflows: [AI eBook Reader - Authorized pilot deployment]
+    types: [completed]
+    branches: ['main']
 permissions:
   contents: read
 jobs:
   smoke:
+    if: github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
+          ref: ${{ github.event.workflow_run.head_sha }}
           submodules: 'true'
           persist-credentials: false
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115

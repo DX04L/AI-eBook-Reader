@@ -3,13 +3,19 @@ export interface ReaderAssistantContext {
   version: 1;
   source: 'ebook' | 'bible';
   documentId: string;
+  title?: string;
+  chapter?: string;
   location?: string;
+  paragraph?: string;
   selection?: string;
 }
 
 export interface ReaderAssistantRequest {
   context: ReaderAssistantContext;
+  action: 'explain' | 'translate' | 'ask' | 'summarize';
   question: string;
+  targetLanguage?: string;
+  history?: ReadonlyArray<{ role: 'user' | 'assistant'; text: string }>;
   conversationId?: string;
 }
 
@@ -29,3 +35,12 @@ export const createReaderAssistant = (adapter: ReaderAssistantAdapter) => ({
     return adapter.ask(request, signal);
   },
 });
+
+/** In-process handoff from the selection toolbar. No document data leaves the browser here. */
+export const READER_ASSISTANT_SELECTION = 'reader-assistant-selection';
+
+export interface ReaderAssistantSelection {
+  bookKey: string;
+  text: string;
+  location?: string;
+}

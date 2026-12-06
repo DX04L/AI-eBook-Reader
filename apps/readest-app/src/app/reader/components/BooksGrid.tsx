@@ -21,6 +21,7 @@ import {
   getRecordedScreenInsets,
   getSpreadColumnGap,
 } from '@/utils/insets';
+import { isWebAppPlatform } from '@/services/environment';
 import { tauriSetWindowTitle } from '@/utils/window';
 import { useContentInsets } from '../hooks/useContentInsets';
 import { usePageOverflow } from '../hooks/usePageOverflow';
@@ -201,6 +202,16 @@ const BookCellInner: React.FC<BookCellProps> = ({
     [bookKey, setDropdownOpenForBook],
   );
 
+  const [fullscreen, setFullscreen] = useState(false);
+  useEffect(() => {
+    if (!isWebAppPlatform()) return;
+    const updateFullscreen = () => setFullscreen(!!document.fullscreenElement);
+    updateFullscreen();
+    document.addEventListener('fullscreenchange', updateFullscreen);
+    return () => document.removeEventListener('fullscreenchange', updateFullscreen);
+  }, []);
+  const readerChromePinned = isWebAppPlatform() && !fullscreen;
+
   if (!book || !config || !bookDoc || !viewSettings || !viewState) return null;
 
   const viewerKey = viewState.viewerKey;
@@ -241,6 +252,7 @@ const BookCellInner: React.FC<BookCellProps> = ({
         onCloseBook={onCloseBook}
         onGoToLibrary={onGoToLibrary}
         onDropdownOpenChange={onDropdownOpenChange}
+        pinned={readerChromePinned}
       />
       {/*
         bg-base-100: while the pull-down bookmark gesture translates this
@@ -250,7 +262,13 @@ const BookCellInner: React.FC<BookCellProps> = ({
         An opaque background inside the wrapper keeps the blend backdrop with
         the transformed group, so the drag is luminance-invariant.
       */}
-      <div ref={slideRef} className='bg-base-100 absolute inset-0'>
+      <div
+        ref={slideRef}
+        className={clsx(
+          'bg-base-100 absolute inset-x-0',
+          readerChromePinned ? 'top-11 bottom-16 sm:bottom-[52px]' : 'inset-y-0',
+        )}
+      >
         <FoliateViewer
           key={viewerKey}
           bookKey={bookKey}
@@ -362,6 +380,7 @@ const BookCellInner: React.FC<BookCellProps> = ({
       <FooterBar
         bookKey={bookKey}
         bookFormat={book.format}
+        pinned={readerChromePinned}
         isHoveredAnim={false}
         gridInsets={chromeGridInsets}
       />

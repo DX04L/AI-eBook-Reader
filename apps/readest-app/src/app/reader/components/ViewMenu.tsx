@@ -33,7 +33,7 @@ import { useSettingsStore } from '@/store/settingsStore';
 import { useTranslation } from '@/hooks/useTranslation';
 import { useCloudSyncStatus } from '@/hooks/useCloudSyncStatus';
 import { getStyles } from '@/utils/style';
-import { navigateToLogin } from '@/utils/nav';
+import { navigateToLogin, navigateToProfile } from '@/utils/nav';
 import { getScrollGapAttr } from '@/utils/webtoon';
 import { applyPageTurnAttributes } from '@/app/reader/hooks/useCapturedTurn';
 import { eventDispatcher } from '@/utils/event';
@@ -44,15 +44,18 @@ import { canToggleFullScreen, toggleFullScreen } from '@/utils/window';
 import { setCoverSpread } from '@/utils/spread';
 import MenuItem from '@/components/MenuItem';
 import Menu from '@/components/Menu';
+import TranslationToggler from './TranslationToggler';
 
 interface ViewMenuProps {
   bookKey: string;
+  showWebTools?: boolean;
   setIsDropdownOpen?: (open: boolean) => void;
   onShowMetaHashDialog?: () => void;
 }
 
 const ViewMenu: React.FC<ViewMenuProps> = ({
   bookKey,
+  showWebTools,
   setIsDropdownOpen,
   onShowMetaHashDialog,
 }) => {
@@ -635,6 +638,25 @@ const ViewMenu: React.FC<ViewMenuProps> = ({
       <MenuItem label={_('Settings')} Icon={PiGear} onClick={openSettingsDialog} />
       <hr aria-hidden='true' className='border-base-300 my-1' />
 
+      {showWebTools && (
+        <>
+          <MenuItem
+            label={_('Instant {{action}}', { action: _('Draw') })}
+            onClick={() => {
+              setIsDropdownOpen?.(false);
+              void eventDispatcher.dispatch('handwriting', { action: 'toggle', bookKey });
+            }}
+          />
+          <div className='px-2'>
+            <TranslationToggler bookKey={bookKey} />
+          </div>
+          <MenuItem
+            label={_('Account')}
+            disabled={process.env['NEXT_PUBLIC_SUPABASE_URL'] === 'https://pilot-auth.invalid'}
+            onClick={() => (user ? navigateToProfile(router) : navigateToLogin(router))}
+          />
+        </>
+      )}
       <MenuItem label={_('Share Book')} Icon={IoShareOutline} onClick={handleShare} />
     </Menu>
   );

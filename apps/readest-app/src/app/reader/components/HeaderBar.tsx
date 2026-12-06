@@ -2,6 +2,9 @@ import clsx from 'clsx';
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { PiScribbleLoop } from 'react-icons/pi';
 import { VscLibrary } from 'react-icons/vsc';
+import { LuMaximize, LuSearch, LuType } from 'react-icons/lu';
+import { isWebAppPlatform } from '@/services/environment';
+import { canToggleFullScreen, toggleFullScreen } from '@/utils/window';
 import { MdOutlineMenu } from 'react-icons/md';
 
 import { Insets } from '@/types/misc';
@@ -39,6 +42,7 @@ import NotebookToggler from './NotebookToggler';
 import TranslationToggler from './TranslationToggler';
 import DuoBookModeToggler from './DuoBookModeToggler';
 import ViewMenu from './ViewMenu';
+import ReaderAssistantPanel from './ReaderAssistantPanel';
 import SyncInfoDialog from './SyncInfoDialog';
 
 interface HeaderBarProps {
@@ -50,6 +54,7 @@ interface HeaderBarProps {
   screenInsets: Insets;
   onCloseBook: (bookKey: string) => void;
   onGoToLibrary: () => void;
+  pinned?: boolean;
   onDropdownOpenChange?: (isOpen: boolean) => void;
 }
 
@@ -63,10 +68,13 @@ const HeaderBar: React.FC<HeaderBarProps> = ({
   onCloseBook,
   onGoToLibrary,
   onDropdownOpenChange,
+  pinned,
 }) => {
   const _ = useTranslation();
   const { envConfig, appService } = useEnv();
-  const { settings } = useSettingsStore();
+  const { settings, setSettingsDialogOpen, setSettingsDialogBookKey, setRequestedPanel } =
+    useSettingsStore();
+  const isWeb = isWebAppPlatform();
   const headerRef = useRef<HTMLDivElement>(null);
   const { isTrafficLightVisible } = useTrafficLight(headerRef);
   const { trafficLightInFullscreen, setTrafficLightVisibility } = useTrafficLightStore();
@@ -177,8 +185,7 @@ const HeaderBar: React.FC<HeaderBarProps> = ({
 
   const isHeaderCompact = headerWidth > 0 && headerWidth < 350;
   const insets = window.innerWidth < 640 ? screenInsets : gridInsets;
-  const isHeaderVisible = hoveredBookKey === bookKey || isDropdownOpen ||
-    (appService?.isMobile === false && window.innerWidth >= 640 && !document.fullscreenElement);
+  const isHeaderVisible = !!pinned || hoveredBookKey === bookKey || isDropdownOpen;
   const isMobile = appService?.isMobile || window.innerWidth < 640;
   const forceMobileLayout = isForcedMobileLayout(appService?.isMobile, isIPhoneDuo);
   const triggerHeight = viewSettings ? getHeaderTriggerHeight(gridInsets.top, viewSettings) : 0;
@@ -198,7 +205,7 @@ const HeaderBar: React.FC<HeaderBarProps> = ({
         // that take input restore pointer-events themselves.
         'pointer-events-none left-0 top-0 w-full',
         isHeaderVisible && 'bg-base-100',
-        window.innerWidth < 640 ? 'fixed z-20' : 'absolute',
+        window.innerWidth < 640 && !isWeb ? 'fixed z-20' : 'absolute',
       )}
       style={{
         paddingTop: appService?.hasSafeAreaInset ? `${insets.top}px` : '0px',
@@ -219,7 +226,7 @@ const HeaderBar: React.FC<HeaderBarProps> = ({
         tabIndex={-1}
         className={clsx(
           'absolute top-0 z-10 w-full',
-          isMobile || pointerInDoc ? 'pointer-events-none' : 'pointer-events-auto',
+          pinned || isMobile || pointerInDoc ? 'pointer-events-none' : 'pointer-events-auto',
         )}
         style={{ height: `${triggerHeight}px` }}
         onClick={() => setHoveredBookKey(bookKey)}
@@ -265,6 +272,7 @@ const HeaderBar: React.FC<HeaderBarProps> = ({
             appService?.hasRoundedWindow &&
             (uiRtl ? 'rounded-window-top-right' : 'rounded-window-top-left'),
           isHoveredAnim && 'hover-bar-anim',
+          isWeb && 'px-2 sm:px-3',
           isHeaderVisible ? 'pointer-events-auto visible' : 'pointer-events-none opacity-0',
           isDropdownOpen && 'header-bar-pinned',
         )}
@@ -307,7 +315,7 @@ const HeaderBar: React.FC<HeaderBarProps> = ({
             )}
             <button
               title={_('Go to Library')}
-              className='btn btn-ghost hidden h-8 min-h-8 w-8 p-0 sm:flex'
+              className={clsx('btn btn-ghost h-8 min-h-8 w-8 p-0', !isWeb && 'hidden sm:flex')}
               onClick={onGoToLibrary}
             >
               <VscLibrary size={iconSize18} className='fill-base-content' />
@@ -316,11 +324,15 @@ const HeaderBar: React.FC<HeaderBarProps> = ({
             <DuoBookModeToggler bookKey={bookKey} />
             {/* Last in the scroller, so it sits beside the Quick Action
                 button: the two instant tools stay together (#8044). */}
-            <Button
-              icon={<PiScribbleLoop size={iconSize18} />}
-              label={_('Instant {{action}}', { action: _('Draw') })}
-              onClick={() => eventDispatcher.dispatch('handwriting', { action: 'toggle', bookKey })}
-            />
+            {!isWeb && (
+              <Button
+                icon={<PiScribbleLoop size={iconSize18} />}
+                label={_('Instant {{action}}', { action: _('Draw') })}
+                onClick={() =>
+                  eventDispatcher.dispatch('handwriting', { action: 'toggle', bookKey })
+                }
+              />
+            )}
           </div>
           {enableAnnotationQuickActions && (
             <Dropdown
@@ -381,8 +393,38 @@ const HeaderBar: React.FC<HeaderBarProps> = ({
           </div>
         </div>
 
-        <div className='header-tools-end bg-base-100 z-20 ms-auto flex h-full min-w-max items-center gap-x-4 ps-2 max-[350px]:gap-x-2'>
-          <TranslationToggler bookKey={bookKey} />
+        <div className='header-tools-end bg-base-100 z-20 ms-auto flex h-full min-w-max items-center gap-x-2 ps-2 sm:gap-x-3 max-[350px]:gap-x-1'>
+          {isWeb ? (
+            <>
+              <Button
+                icon={<LuSearch size={iconSize18} />}
+                label={_('Search in Book')}
+                onClick={() =>
+                  void eventDispatcher.dispatch('search-term', { bookKey, term: null })
+                }
+              />
+              <Button
+                icon={<LuType size={iconSize18} />}
+                label={_('Display Settings')}
+                onClick={() => {
+                  setSettingsDialogBookKey(bookKey);
+                  setRequestedPanel(bookData?.isFixedLayout ? 'Layout' : 'Font');
+                  setSettingsDialogOpen(true);
+                }}
+              />
+              {canToggleFullScreen(appService) && (
+                <Button
+                  className='hidden sm:flex'
+                  icon={<LuMaximize size={iconSize18} />}
+                  label={_('Full Screen')}
+                  onClick={() => void toggleFullScreen(appService)}
+                />
+              )}
+              <ReaderAssistantPanel bookKey={bookKey} bookTitle={bookTitle} />
+            </>
+          ) : (
+            <TranslationToggler bookKey={bookKey} />
+          )}
           <NotebookToggler bookKey={bookKey} />
           <Dropdown
             label={_('View Options')}
@@ -394,6 +436,7 @@ const HeaderBar: React.FC<HeaderBarProps> = ({
           >
             <ViewMenu
               bookKey={bookKey}
+              showWebTools={isWeb}
               onShowMetaHashDialog={() => setIsMetaHashDialogOpen(true)}
             />
           </Dropdown>

@@ -1,4 +1,7 @@
 import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
+import { LuSparkles } from 'react-icons/lu';
+import { isWebAppPlatform } from '@/services/environment';
+import { READER_ASSISTANT_SELECTION } from '@/services/readerAssistant';
 import { RiDeleteBinLine } from 'react-icons/ri';
 
 import * as CFI from 'foliate-js/epubcfi.js';
@@ -436,9 +439,10 @@ const Annotator: React.FC<{ bookKey: string; contentInsets: Insets; gridInsets?:
   const highlightOptionsAvailable = shouldShowHighlightOptions(toolbarToolTypes, selection ?? null);
   const showsNotes = annotationNotes.length > 0 || !!noteEditorTarget;
   // The tools that don't fit wrap onto more rows (#8013).
+  const assistantSelection = isWebAppPlatform() && selection?.text.trim() ? selection : null;
   const toolbarGrid = showsNotes
     ? { rows: 1, columns: 0 }
-    : getToolbarGrid(toolbarToolTypes.length, annotPopupMaxWidth);
+    : getToolbarGrid(toolbarToolTypes.length + Number(!!assistantSelection), annotPopupMaxWidth);
   // One row gives each separator a slot of its own; wrapped rows draw it on
   // the grid line between two tools.
   const toolbarSeparatorsWidth =
@@ -3072,6 +3076,24 @@ const Annotator: React.FC<{ bookKey: string; contentInsets: Insets; gridInsets?:
       return button && { ...button, separatorBefore: toolbarGroupStarts.has(type) };
     })
     .filter((button): button is NonNullable<typeof button> => button !== null);
+
+  if (assistantSelection) {
+    toolButtons.push({
+      tooltipText: _('AI Assistant'),
+      Icon: LuSparkles,
+      separatorBefore: false,
+      onClick: () => {
+        const location =
+          assistantSelection.cfi ||
+          (assistantSelection.range
+            ? view?.getCFI(assistantSelection.index, assistantSelection.range)
+            : undefined);
+        const text = assistantSelection.text.slice(0, 12000);
+        handleDismissPopupAndSelection();
+        void eventDispatcher.dispatch(READER_ASSISTANT_SELECTION, { bookKey, location, text });
+      },
+    });
+  }
 
   // The lookup popups never deselect (handleDictionary / handleTranslation /
   // handleProofread only flip popup flags), so a genuine selection is still

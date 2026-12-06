@@ -1,7 +1,7 @@
 name: AI eBook Reader - Web baseline
 on:
   push:
-    branches: ['pilot/web-baseline']
+    branches: ['pilot/web-baseline', 'pilot/play-books-ui', 'main']
     paths:
       - '.github/workflows/pilot-web-baseline.yml'
       - 'apps/readest-app/**'
@@ -40,6 +40,12 @@ jobs:
       - name: Install locked dependencies and PDF vendors
         working-directory: apps/readest-app
         run: pnpm install --frozen-lockfile --prefer-offline && pnpm setup-vendors
+      - name: Lint and typecheck
+        working-directory: apps/readest-app
+        run: pnpm lint
+      - name: Run unit tests
+        working-directory: apps/readest-app
+        run: pnpm test --run
       - name: Build web baseline
         working-directory: apps/readest-app
         run: pnpm build-web

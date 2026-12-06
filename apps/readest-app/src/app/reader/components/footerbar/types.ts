@@ -5,6 +5,7 @@ export interface FooterBarProps {
   bookKey: string;
   bookFormat: BookFormat;
   isHoveredAnim: boolean;
+  pinned?: boolean;
   gridInsets: Insets;
 }
 
