@@ -281,7 +281,8 @@ const FooterBar: React.FC<FooterBarProps> = ({
 
   const containerClasses = clsx(
     'footer-bar shadow-xs bottom-0 start-0 z-10 flex w-full flex-col',
-    !forceMobileLayout && 'sm:h-[52px] sm:bg-base-100 not-eink:sm:border-none',
+    !forceMobileLayout && 'sm:bg-base-100 not-eink:sm:border-none',
+    !forceMobileLayout && (pinned ? 'sm:h-11' : 'sm:h-[52px]'),
     'not-eink:border-base-300/50 eink:border-base-content border-t',
     'transition-[opacity,transform] duration-300',
     pinned

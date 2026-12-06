@@ -214,6 +214,14 @@ const BookCellInner: React.FC<BookCellProps> = ({
 
   if (!book || !config || !bookDoc || !viewSettings || !viewState) return null;
 
+  // A paginated desktop EPUB already reserves margins for its page bands.
+  // Share that space with the toolbars so a spread keeps its reading height.
+  const usePageMarginsForChrome =
+    readerChromePinned &&
+    windowWidth >= 640 &&
+    !isFixedLayout &&
+    !viewSettings.scrolled &&
+    !viewSettings.vertical;
   const viewerKey = viewState.viewerKey;
   const horizontalGapPercent = viewSettings.gapPercent;
   // The gap the renderer was given, widened over the fold on iPhone Duo.
@@ -266,7 +274,9 @@ const BookCellInner: React.FC<BookCellProps> = ({
         ref={slideRef}
         className={clsx(
           'bg-base-100 absolute inset-x-0',
-          readerChromePinned ? 'top-11 bottom-24 sm:bottom-[52px]' : 'inset-y-0',
+          readerChromePinned && !usePageMarginsForChrome
+            ? 'top-11 bottom-24 sm:bottom-11'
+            : 'inset-y-0',
         )}
       >
         <FoliateViewer
@@ -276,6 +286,7 @@ const BookCellInner: React.FC<BookCellProps> = ({
           config={config}
           gridInsets={gridInsets}
           contentInsets={contentInsets}
+          minimumVerticalMargin={usePageMarginsForChrome ? 44 : undefined}
         />
         {viewSettings.vertical && viewSettings.scrolled && (
           <>

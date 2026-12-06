@@ -201,7 +201,15 @@ const FoliateViewer: React.FC<{
   config: BookConfig;
   gridInsets: Insets;
   contentInsets: Insets;
-}> = ({ bookKey, bookDoc, config, gridInsets, contentInsets: insets }) => {
+  minimumVerticalMargin?: number;
+}> = ({
+  bookKey,
+  bookDoc,
+  config,
+  gridInsets,
+  contentInsets: insets,
+  minimumVerticalMargin = -Infinity,
+}) => {
   const _ = useTranslation();
   const searchParams = useSearchParams();
   const { appService, envConfig } = useEnv();
@@ -1333,9 +1341,12 @@ const FoliateViewer: React.FC<{
     // Preserve gridInsets.top and gridInsets.bottom while dividing out
     // foliate-js's 1.5x vertical margin multiplier so effective padding is
     // gridInsets + viewInsets * 1.5, leaving horizontal mode unchanged.
-    const topMargin = viewSettings.vertical
-      ? gridInsets.top / 1.5 + viewInsets.top
-      : (showTopHeader ? insets.top : viewInsets.top) + moreTopInset;
+    const topMargin = Math.max(
+      viewSettings.vertical
+        ? gridInsets.top / 1.5 + viewInsets.top
+        : (showTopHeader ? insets.top : viewInsets.top) + moreTopInset,
+      minimumVerticalMargin,
+    );
     // On iPhone Duo the horizontal safe-area insets are applied to the viewer
     // container itself (see the render below), not folded into these margins:
     // the paginator treats a horizontal margin as a gutter and puts only half
@@ -1349,6 +1360,7 @@ const FoliateViewer: React.FC<{
           ? insets.bottom
           : viewInsets.bottom) + moreBottomInset,
       drawingDock?.bottom ?? 0,
+      minimumVerticalMargin,
     );
     const leftMargin = baseLeftInset + moreLeftInset;
     viewRef.current?.renderer.setAttribute('margin-top', `${topMargin}px`);
@@ -1679,6 +1691,7 @@ const FoliateViewer: React.FC<{
     insets.right,
     insets.bottom,
     insets.left,
+    minimumVerticalMargin,
     isIPhoneDuo,
     // getViewInsets swaps the full top/bottom bands for the compact ones once
     // the page turns sideways, so the margins follow the axis too.
