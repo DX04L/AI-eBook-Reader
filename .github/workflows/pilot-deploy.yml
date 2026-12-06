@@ -17,6 +17,7 @@ jobs:
     timeout-minutes: 45
     env:
       NEXT_PUBLIC_APP_PLATFORM: web
+      NEXT_PUBLIC_SOURCE_URL: https://github.com/DX04L/AI-eBook-Reader/tree/${{ github.sha }}
       NEXT_PUBLIC_SUPABASE_URL: https://pilot-auth.invalid
       NEXT_PUBLIC_SUPABASE_ANON_KEY: pilot-local-placeholder-not-a-secret
       NEXT_PUBLIC_API_BASE_URL: https://pilot-api.invalid
