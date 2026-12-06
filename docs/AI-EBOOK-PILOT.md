@@ -74,3 +74,8 @@ Owner approved the selection-based reading helper: any selectable word/sentence 
 - The Worker remains a guest pilot. The existing Google entry uses Supabase Auth and the production OAuth return uses the configured API base plus /auth/callback. Before enabling sign-in, identify a dedicated backend, use the pilot origin for the Web callback, configure Google OAuth and verify account isolation for stored books, notes and progress on the same browser and across sessions.
 - Existing Web page turn styles depend on browser support. Web exposes Push and, on supported engines, Slide and Page Curl. The upstream Flip setting exposes a distinct effect on native clients and maps to Curl on Web.
 - The rollout requires a fresh explicit request on main after verification. Previous known Worker version: 3c473931-b432-4d0b-9868-f4647d2042b2.
+
+## 2026-12-06 Pinky-L cross-app adoption
+- Reader toolbar and selection panel now expose Pinky-L 閱讀助手. Versioned first-use introduction is vendored from Shared Engines@d76352ee9c43201fd317328cd580acb371293103. Try/skip acknowledge the version; later defers until next reader entry.
+- Explicit consent before LF iframe loads; maximum 320 characters of selected text only, using exact-origin postMessage to https://linfamily.pages.dev/pinky/. No book ID, title, location or full book transmitted. LF authorized account and existing AI provider are required; no new eBook secret, no anonymous access. Direct external fallback does not transfer selection.
+- Independent Cloudflare package check extended to main changes for the assistant, no deploy-request change. TypeScript/build, real browser, LF auth, speech, embedded login and deployment remain pending until check results; do not label as live.

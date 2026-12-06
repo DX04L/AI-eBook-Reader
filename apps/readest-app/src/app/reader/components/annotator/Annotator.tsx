@@ -3079,7 +3079,7 @@ const Annotator: React.FC<{ bookKey: string; contentInsets: Insets; gridInsets?:
 
   if (assistantSelection) {
     toolButtons.push({
-      tooltipText: _('AI Assistant'),
+      tooltipText: 'Pinky-L 閱讀助手',
       Icon: LuSparkles,
       separatorBefore: false,
       onClick: () => {

@@ -1,11 +1,14 @@
 name: AI eBook Reader - Cloudflare package check
 on:
   push:
-    branches: ['pilot/web-baseline']
+    branches: ['pilot/web-baseline', 'main']
     paths:
       - '.github/workflows/pilot-cloudflare-check.yml'
       - 'apps/readest-app/wrangler.pilot.toml'
       - 'apps/readest-app/open-next.pilot.config.ts'
+      - 'apps/readest-app/src/app/reader/components/ReaderAssistantPanel.tsx'
+      - 'apps/readest-app/src/app/reader/components/annotator/Annotator.tsx'
+      - 'apps/readest-app/public/pinky-l/**'
   workflow_dispatch:
 permissions:
   contents: read
