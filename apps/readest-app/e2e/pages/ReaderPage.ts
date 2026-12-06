@@ -69,6 +69,7 @@ export class ReaderPage extends BasePage {
 
   /** Reveal the header bar by clicking its top hover strip. */
   async revealHeader(): Promise<void> {
+    if (await this.isHeaderRevealed()) return;
     const box = await this.viewer.boundingBox();
     if (box) {
       await this.page.mouse.click(box.x + box.width / 2, box.y + 4);
@@ -77,6 +78,9 @@ export class ReaderPage extends BasePage {
 
   /** Reveal the footer bar by clicking its bottom hover strip. */
   async revealFooter(): Promise<void> {
+    if (await this.footerBar.evaluate((bar) => getComputedStyle(bar).pointerEvents !== 'none')) {
+      return;
+    }
     const box = await this.viewer.boundingBox();
     if (box) {
       await this.page.mouse.click(box.x + box.width / 2, box.y + box.height - 4);
@@ -266,6 +270,11 @@ export class ReaderPage extends BasePage {
     await toggle.setChecked(visible);
 
     await this.page.keyboard.press('Escape');
+    const fullscreen = this.headerBar.getByRole('button', { name: 'Full Screen', exact: true });
+    if (await fullscreen.isVisible()) {
+      await fullscreen.click();
+      await expect.poll(() => this.page.evaluate(() => !!document.fullscreenElement)).toBe(true);
+    }
     await this.hideChrome();
   }
 

@@ -1,0 +1,76 @@
+# AI eBook Reader v0.1 | Web baseline
+2026-12-05
+- Source fork: DX04L/AI-eBook-Reader; upstream package version 0.12.26; actual fork base 37e39c7fee97915be61bbf7c5acb53022c271281 (main head at inspection, not asserted identical to release tag).
+- Pilot branch: pilot/web-baseline. Preserve upstream AGPL and licenses; no product code changed.
+- CI: .github/workflows/pilot-web-baseline.yml, commit a54bf16663cbe5b20e7735cca09deb5ee6f8e58f. Uses upstream pinned actions, Node 24, pnpm lockfile and PDF vendors, upstream Playwright unauthenticated suite; placeholder local service endpoints; no production credentials or deployments. Other external requests may still exist; inspect before using private books.
+- [x] Source fork and push permission verified.
+- [x] Existing Web E2E suite and build scripts identified and reused.
+- [x] Isolated CI workflow committed.
+- [x] Actions enabled and run started: https://github.com/DX04L/AI-eBook-Reader/actions/runs/47538513122.
+- [x] First build: checkout, submodules, Node/pnpm setup, frozen dependencies, PDF vendors, Web build and Chromium install all succeeded for CI commit a54bf16663cbe5b20e7735cca09deb5ee6f8e58f (run 47538513122, job 145731259555).
+- [x] Upstream Playwright: 65 passed, no failed tests, 2 workers, 2.7 min; job completed successfully. Evidence: run 47538513122, job 145731259555, CI commit a54bf16663cbe5b20e7735cca09deb5ee6f8e58f. Desktop Chromium unauthenticated baseline only.
+- [ ] Add mobile viewport tests and multi-format acceptance fixtures for gaps in upstream coverage.
+- [ ] Independently verify local-only import, library, EPUB/PDF and other formats, resume, annotations, font settings, navigation, and external traffic. No real books or accounts in CI.
+- [ ] Establish preview deployment after security/architecture review (Next.js Web is not a plain static Pages site). No cloud billing or production deployment authorized.
+- [ ] After baseline passes, change library/reader UI, NoFear page curl, QT annotation UI. Preserve existing engine and data models.
+- [ ] Universal import with authorized DRM compatibility only; see Ideas Incubator.
+Canonical requirements: https://github.com/DX04L/ideas-incubator/blob/main/apps/ai-ebook-reader/TODO.md
+Actions: https://github.com/DX04L/AI-eBook-Reader/actions
+Next: validate isolated Cloudflare package; no deployment before account authorization and guest-only privacy review.
+
+## 2026-12-06 Cloudflare pilot preparation
+- [x] Added isolated wrangler.pilot.toml and open-next.pilot.config.ts; no official domains, scheduled worker, R2/KV, voice or analytics binding. Placeholder .invalid service endpoints do not constitute a complete privacy audit.
+- [x] Added package check workflow .github/workflows/pilot-cloudflare-check.yml at 8dadf8cf6218a2abc4cdba6588692f587c0fc60c. Disposable CI checkout copies isolated configuration over upstream config, builds and runs Wrangler dry-run only, without secrets or uploads.
+- [x] Cloudflare package check run 47540318407, job 145736894253 succeeded. OpenNext build and Wrangler dry-run passed; uncompressed 43242.94 KiB, gzip 9813.79 KiB; current Cloudflare limit 64 MiB uncompressed both plans (2026-09-04 change). https://developers.cloudflare.com/changelog/post/2026-09-04-increased-worker-size-limit/
+- [ ] Actual deployment and guest privacy audit pending. Do not use real books or sign in yet.
+
+## Deployment authorization (2026-12-06)
+- [x] Created .github/workflows/pilot-deploy.yml (e946224672406670bca7996cc589526b941d2fea). Only a new explicit authorized request at pilot/deploy-request.json on pilot/web-baseline can trigger deployment; file was subsequently created with explicit user authorization (see below). Build and dry-run precede deploy. Credentials are passed only to deploy step via Actions secrets, and must never be committed or pasted into chat.
+- [x] Owner reported adding repository Actions secrets CLOUDFLARE_API_TOKEN (Cloudflare Edit Cloudflare Workers template restricted to the intended account) and CLOUDFLARE_ACCOUNT_ID. Do not grant other repositories access or reuse a broad account token. If a workers.dev subdomain is not active, enable it in Cloudflare dashboard. No paid plan activation without approval.
+- [x] Authorized request created in commit 8933cec994cc86ce07eddc3b9f8071040d998509; deployment run 47542795676 started. Secrets presence reported by owner; actual API token validity awaits deployment.
+- [ ] Inspect deployed URL, verify guest pilot with public/synthetic test books only; privacy audit remains before real books or sign-in.
+- References: https://developers.cloudflare.com/workers/ci-cd/external-cicd/github-actions/ ; https://developers.cloudflare.com/workers/platform/limits/ . Deployment workflow has started; result pending.
+
+## 2026-12-06 Deployment and acceptance follow-up
+- Added mobile 390x844 EPUB and synthetic PDF browser tests (commit 345b6d112881e2e16d8a0011bd05f2a2836cf59a; test run 47542861394). Not yet passed. No real books, no account, no product changes.
+- Deployment run: https://github.com/DX04L/AI-eBook-Reader/actions/runs/47542795676
+- Extended tests: https://github.com/DX04L/AI-eBook-Reader/actions/runs/47542861394
+
+## Guest browser isolation acceptance (2026-12-06)
+- [x] Added e2e/tests/pilot-guest-isolation.spec.ts (commit 2a1fcb1dfeb149af2c6b04ab80c28a88adffb6a6). Test blocks external HTTP(S) and same-origin write requests, disables service workers, imports public-domain EPUB, jumps chapters, reloads library and reopens the book. Reports only blocked origins and request method/path. It does not claim server-side egress or untested features are safe.
+- [ ] New baseline run 47543179619 includes mobile/PDF and guest isolation; prior run 47542861394 may be superseded by concurrency. Check latest final result and correct evidenced failures, not merely retry.
+- [ ] Authorized deploy run 47542795676 still compiling at last check. Verify actual deployment URL from its logs. No user action needed unless account authorization, hosting limit, or real-device test requires it.
+
+## 2026-12-06 00:39 Taipei — Deployment succeeded / 部署成功
+- [x] Authorized run 47542795676, job 145744615883, all steps succeeded. Wrangler deployed at 00:39:14 Taipei; version 3c473931-b432-4d0b-9868-f4647d2042b2. Actual log URL: https://ai-ebook-reader-pilot.darren710404.workers.dev
+- [ ] Direct web retrieval could not access /library; this is not proof of a site outage. Added isolated live HTTP/Chromium smoke workflow .github/workflows/pilot-live-smoke.yml, commit 5f85b48b5a0614bd998cf7953cc241db723f305c, to test deployed guest EPUB/PDF/mobile and isolation without credentials. Await run registration/results.
+- [ ] Latest local baseline run 47543179619 still building. No real books, login, paid activation or changes to application main. Do not declare real-device or privacy acceptance complete yet.
+
+## 2026-12-06 01:33 Taipei — Live acceptance evidence and targeted correction
+- [x] Live smoke run 47543338831: /library HTTP 200 at actual workers.dev URL; guest EPUB import, chapter jump, reload/reopen with external browser requests and same-origin writes blocked passed; synthetic PDF rendering passed. 2 passed, 1 failed. This is not a full privacy audit.
+- Local baseline run 47543179619: 67 passed, 1 failed. Both local and live failures were mobile TOC automation waiting on hidden desktop Toggle Sidebar. Mobile NavigationBar.tsx exposes Table of Contents in footer instead.
+- [x] Corrected mobile test to reveal footer, click actual Table of Contents, assert sidebar, select chapter (2ed8d6d8592e933e64e5342643db3d071f23c849). No product code changed. Updated live workflow path triggers (7ffb3ee2e9739fc6b460c1827998dc10f723849c). New runs not yet registered at first query; verify next check, no blind retries.
+- [ ] Mobile retest and final acceptance pending; no user action yet. No private books, login, paid services or application main changes.
+
+## 2026-12-06 02:20 Taipei — Mobile retest
+- Retest local run 47548544362: 67 passed, 1 failed; live run 47548548148: 2 passed, 1 failed. TOC button now resolves but is outside viewport. FooterBar.tsx explicitly disables bottom hover trigger on mobile and translates hidden footer offscreen. Prior desktop revealFooter helper is unsuitable for touch layout.
+- Changed test only (5922cc0f1a0a5eec9d9d2c854478d7220fcfc2c6): tap book center using touchscreen if TOC outside viewport, assert in viewport and tap TOC. No forced click or weakened chapter assertion. Await CI; mobile acceptance remains pending, no user action. No product deployment or private data used.
+
+## 2026-12-06 03:36 Taipei — Real-device acceptance gate
+- Deployment run 47542795676 confirmed successful; live run 47553128809 confirmed HTTP 200 at https://ai-ebook-reader-pilot.darren710404.workers.dev/library and 2/3 tests passed. Local run 47553128820: 67/68 passed.
+- Mobile TOC still outside viewport after touchscreen center tap (viewport ratio 0, all retries). This is unresolved; cannot distinguish emulator/test interaction from product defect without further evidence. Stop blind retries; no product code changes or redeploy in this run.
+- Owner real-device check: open pilot on phone, import a public-domain or synthetic EPUB, tap center to reveal controls, open TOC and select a chapter; report whether controls appear and chapter changes, with screenshot if not. Desktop/PDF optional acceptance. Do not sign in or import private books; browser isolation tests are not a full privacy audit.
+- Pilot deployment/desktop guest smoke accepted; mobile acceptance pending. No paid services or application main changes.
+
+## 2026-12-06 — Reading AI assistant UX requirement
+Owner approved the selection-based reading helper: any selectable word/sentence → explain or translate → same popup for successive text or microphone questions, visible text replies, per-answer speech and optional auto-read. Fixed glossary is optional; arbitrary selection must work. Use provider-neutral LLM/STT/TTS interfaces; Gemini is the first LLM adapter, not a permanent dependency. Do not alter upstream import/reader engines or send private book context without consent. LF Christmas reading is the isolated UX prototype ([commit db66adf](https://github.com/DX04L/LinFamily/commit/db66adf0c569c71873894d07bb1d3e593b5846ad)); syntax checked only, actual speech/AI/mobile acceptance pending. Full specification: https://github.com/DX04L/ideas-incubator/blob/main/apps/ai-ebook-reader/TODO.md . This feature is planned for Readest UI, not yet implemented in this repository. No change to pilot deployment or application main.
+
+## 2026-12-06 Web reader UI continuation
+
+- Google Play Books informs navigation and display groupings. The visual design uses Readest components and themes.
+- The Web reader reserves space for the toolbar and progress controls. Fullscreen uses the existing reveal controls. Book content, file import, notes, bookmarks and persistence remain on Readest's existing paths.
+- The desktop search, contents and display controls reuse existing panels. The phone footer provides direct access to the table of contents and progress. EPUB opens the Font tab and fixed-layout books open Layout.
+- The Assistant panel accepts a reading selection from the annotation toolbar and clears it on close. The version 1 adapter is a provisional provider-neutral contract with explicit content sharing consent. It carries source, document, chapter, location, selection, action and conversation context. The pilot has no configured adapter.
+- The Worker remains a guest pilot. The existing Google entry uses Supabase Auth and the production OAuth return uses the configured API base plus /auth/callback. Before enabling sign-in, identify a dedicated backend, use the pilot origin for the Web callback, configure Google OAuth and verify account isolation for stored books, notes and progress on the same browser and across sessions.
+- Existing Web page turn styles depend on browser support. Web exposes Push and, on supported engines, Slide and Page Curl. The upstream Flip setting exposes a distinct effect on native clients and maps to Curl on Web.
+- The rollout requires a fresh explicit request on main after verification. Previous known Worker version: 3c473931-b432-4d0b-9868-f4647d2042b2.

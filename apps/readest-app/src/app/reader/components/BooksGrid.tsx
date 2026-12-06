@@ -21,6 +21,7 @@ import {
   getRecordedScreenInsets,
   getSpreadColumnGap,
 } from '@/utils/insets';
+import { isWebAppPlatform } from '@/services/environment';
 import { tauriSetWindowTitle } from '@/utils/window';
 import { useContentInsets } from '../hooks/useContentInsets';
 import { usePageOverflow } from '../hooks/usePageOverflow';
@@ -201,8 +202,26 @@ const BookCellInner: React.FC<BookCellProps> = ({
     [bookKey, setDropdownOpenForBook],
   );
 
+  const [fullscreen, setFullscreen] = useState(false);
+  useEffect(() => {
+    if (!isWebAppPlatform()) return;
+    const updateFullscreen = () => setFullscreen(!!document.fullscreenElement);
+    updateFullscreen();
+    document.addEventListener('fullscreenchange', updateFullscreen);
+    return () => document.removeEventListener('fullscreenchange', updateFullscreen);
+  }, []);
+  const readerChromePinned = isWebAppPlatform() && !fullscreen;
+
   if (!book || !config || !bookDoc || !viewSettings || !viewState) return null;
 
+  // A paginated desktop EPUB already reserves margins for its page bands.
+  // Share that space with the toolbars so a spread keeps its reading height.
+  const usePageMarginsForChrome =
+    readerChromePinned &&
+    windowWidth >= 640 &&
+    !isFixedLayout &&
+    !viewSettings.scrolled &&
+    !viewSettings.vertical;
   const viewerKey = viewState.viewerKey;
   const horizontalGapPercent = viewSettings.gapPercent;
   // The gap the renderer was given, widened over the fold on iPhone Duo.
@@ -241,6 +260,7 @@ const BookCellInner: React.FC<BookCellProps> = ({
         onCloseBook={onCloseBook}
         onGoToLibrary={onGoToLibrary}
         onDropdownOpenChange={onDropdownOpenChange}
+        pinned={readerChromePinned}
       />
       {/*
         bg-base-100: while the pull-down bookmark gesture translates this
@@ -250,7 +270,15 @@ const BookCellInner: React.FC<BookCellProps> = ({
         An opaque background inside the wrapper keeps the blend backdrop with
         the transformed group, so the drag is luminance-invariant.
       */}
-      <div ref={slideRef} className='bg-base-100 absolute inset-0'>
+      <div
+        ref={slideRef}
+        className={clsx(
+          'bg-base-100 absolute inset-x-0',
+          readerChromePinned && !usePageMarginsForChrome
+            ? 'top-11 bottom-24 sm:bottom-11'
+            : 'inset-y-0',
+        )}
+      >
         <FoliateViewer
           key={viewerKey}
           bookKey={bookKey}
@@ -258,6 +286,7 @@ const BookCellInner: React.FC<BookCellProps> = ({
           config={config}
           gridInsets={gridInsets}
           contentInsets={contentInsets}
+          minimumVerticalMargin={usePageMarginsForChrome ? 44 : undefined}
         />
         {viewSettings.vertical && viewSettings.scrolled && (
           <>
@@ -362,6 +391,7 @@ const BookCellInner: React.FC<BookCellProps> = ({
       <FooterBar
         bookKey={bookKey}
         bookFormat={book.format}
+        pinned={readerChromePinned}
         isHoveredAnim={false}
         gridInsets={chromeGridInsets}
       />

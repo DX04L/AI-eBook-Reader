@@ -18,6 +18,7 @@ const DesktopFooterBar: React.FC<FooterBarChildProps> = ({
   progressFraction,
   navigationHandlers,
   forceMobileLayout,
+  pinned,
   onSpeakText,
 }) => {
   const _ = useTranslation();
@@ -34,12 +35,12 @@ const DesktopFooterBar: React.FC<FooterBarChildProps> = ({
   const rangeInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    if (hoveredBookKey !== bookKey) {
+    if (!pinned && hoveredBookKey !== bookKey) {
       if (rangeInputRef.current && document.activeElement === rangeInputRef.current) {
         rangeInputRef.current.blur();
       }
     }
-  }, [hoveredBookKey, bookKey]);
+  }, [hoveredBookKey, bookKey, pinned]);
 
   // Synced during render, so a footer shown after page turns shows the current
   // position in the commit that shows it.
@@ -75,7 +76,8 @@ const DesktopFooterBar: React.FC<FooterBarChildProps> = ({
     <div
       dir={viewSettings?.rtl ? 'rtl' : 'ltr'}
       className={clsx(
-        'hidden h-8 w-full items-center gap-x-4 overflow-x-auto overflow-y-hidden px-4',
+        'h-8 w-full items-center gap-x-1 overflow-x-auto overflow-y-hidden px-3 sm:gap-x-4 sm:px-4',
+        pinned ? 'bg-base-100 flex shrink-0' : 'hidden',
         !forceMobileLayout && 'sm:flex',
       )}
       style={{
@@ -92,6 +94,7 @@ const DesktopFooterBar: React.FC<FooterBarChildProps> = ({
             <RiArrowRightDoubleLine />,
           )}
           onClick={navigationHandlers.onPrevSection}
+          className={pinned ? 'hidden sm:flex' : undefined}
           label={_('Previous Section')}
         />
       )}
@@ -105,12 +108,14 @@ const DesktopFooterBar: React.FC<FooterBarChildProps> = ({
       <Button
         icon={getNavigationIcon(viewSettings?.rtl, <RiArrowGoBackLine />, <RiArrowGoForwardLine />)}
         onClick={navigationHandlers.onGoBack}
+        className={pinned ? 'hidden sm:flex' : undefined}
         label={_('Go Back')}
         disabled={!view?.history.canGoBack}
       />
       <Button
         icon={getNavigationIcon(viewSettings?.rtl, <RiArrowGoForwardLine />, <RiArrowGoBackLine />)}
         onClick={navigationHandlers.onGoForward}
+        className={pinned ? 'hidden sm:flex' : undefined}
         label={_('Go Forward')}
         disabled={!view?.history.canGoForward}
       />
@@ -128,6 +133,7 @@ const DesktopFooterBar: React.FC<FooterBarChildProps> = ({
       <Button
         icon={<FaHeadphones className={viewState?.ttsEnabled ? 'text-blue-500' : ''} />}
         onClick={onSpeakText!}
+        className={pinned ? 'hidden sm:flex' : undefined}
         label={_('Speak')}
       />
       {!viewSettings?.showPaginationButtons && (
@@ -145,6 +151,7 @@ const DesktopFooterBar: React.FC<FooterBarChildProps> = ({
             <RiArrowLeftDoubleLine />,
           )}
           onClick={navigationHandlers.onNextSection}
+          className={pinned ? 'hidden sm:flex' : undefined}
           label={_('Next Section')}
         />
       )}

@@ -5,6 +5,7 @@ export interface FooterBarProps {
   bookKey: string;
   bookFormat: BookFormat;
   isHoveredAnim: boolean;
+  pinned?: boolean;
   gridInsets: Insets;
 }
 
@@ -26,6 +27,7 @@ export interface FooterBarChildProps {
   gridInsets: Insets;
   actionTab: string;
   forceMobileLayout: boolean;
+  pinned?: boolean;
   onSetActionTab: (tab: string) => void;
   onSpeakText: () => void;
 }

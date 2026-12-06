@@ -35,6 +35,7 @@ const FooterBar: React.FC<FooterBarProps> = ({
   bookKey,
   bookFormat,
   isHoveredAnim,
+  pinned,
   gridInsets,
 }) => {
   const _ = useTranslation();
@@ -49,15 +50,16 @@ const FooterBar: React.FC<FooterBarProps> = ({
   const sections = useBookDataStore((s) => s.getBookData(bookKey)?.bookDoc?.sections);
   const { hoveredBookKey, setHoveredBookKey, bottomBarTab, setBottomBarTab } = useReaderStore();
   const { getView, getViewState, getViewSettings } = useReaderStore();
-  const { isSideBarVisible, isSideBarPinned, setSideBarVisible } = useSidebarStore();
+  const { isSideBarVisible, isSideBarPinned, setSideBarVisible, setSideBarBookKey } =
+    useSidebarStore();
   const { acquireBackKeyInterception, releaseBackKeyInterception } = useDeviceControlStore();
 
   const view = getView(bookKey);
   const viewState = getViewState(bookKey);
   const viewSettings = getViewSettings(bookKey);
 
-  const actionTab = hoveredBookKey === bookKey ? bottomBarTab : '';
-  const isVisible = hoveredBookKey === bookKey;
+  const actionTab = hoveredBookKey === bookKey || pinned ? bottomBarTab : '';
+  const isVisible = !!pinned || hoveredBookKey === bookKey;
 
   const docs = view?.renderer.getContents() ?? [];
   const pointerInDoc = docs.some(({ doc }) => doc?.body?.style.cursor === 'pointer');
@@ -167,12 +169,14 @@ const FooterBar: React.FC<FooterBarProps> = ({
         }
         handleSpeakText();
       } else if (tab === 'toc') {
+        setSideBarBookKey(bookKey);
         setHoveredBookKey('');
         if (config?.viewSettings) {
           setConfig(bookKey, { viewSettings: { ...config.viewSettings, sideBarTab: 'toc' } });
         }
         setSideBarVisible(true);
       } else if (tab === 'note') {
+        setSideBarBookKey(bookKey);
         setHoveredBookKey('');
         setSideBarVisible(true);
         if (config?.viewSettings) {
@@ -190,6 +194,7 @@ const FooterBar: React.FC<FooterBarProps> = ({
       setConfig,
       setBottomBarTab,
       setSideBarVisible,
+      setSideBarBookKey,
       setHoveredBookKey,
       handleSpeakText,
     ],
@@ -265,6 +270,7 @@ const FooterBar: React.FC<FooterBarProps> = ({
     progressFraction,
     navigationHandlers,
     forceMobileLayout,
+    pinned,
     onSetActionTab: handleSetActionTab,
     onSpeakText: handleSpeakText,
   };
@@ -275,10 +281,13 @@ const FooterBar: React.FC<FooterBarProps> = ({
 
   const containerClasses = clsx(
     'footer-bar shadow-xs bottom-0 start-0 z-10 flex w-full flex-col',
-    !forceMobileLayout && 'sm:h-[52px] sm:bg-base-100 not-eink:sm:border-none',
+    !forceMobileLayout && 'sm:bg-base-100 not-eink:sm:border-none',
+    !forceMobileLayout && (pinned ? 'sm:h-11' : 'sm:h-[52px]'),
     'not-eink:border-base-300/50 eink:border-base-content border-t',
     'transition-[opacity,transform] duration-300',
-    getFooterBarPosition(forceMobileLayout || window.innerWidth < 640, isSideBarPinned),
+    pinned
+      ? 'absolute'
+      : getFooterBarPosition(forceMobileLayout || window.innerWidth < 640, isSideBarPinned),
     appService?.hasRoundedWindow &&
       (isUiRtl ? 'rounded-window-bottom-left' : 'rounded-window-bottom-right'),
     !isSideBarVisible &&
@@ -307,7 +316,7 @@ const FooterBar: React.FC<FooterBarProps> = ({
         className={clsx(
           'absolute bottom-0 start-0 z-10 flex h-[52px] w-full',
           needHorizontalScroll && [HORIZONTAL_SCROLLBAR_LIFT, 'sm:h-7!'],
-          isMobile || pointerInDoc ? 'pointer-events-none' : '',
+          pinned || isMobile || pointerInDoc ? 'pointer-events-none' : '',
         )}
         onMouseEnter={() => !isMobile && setHoveredBookKey(bookKey)}
         onTouchStart={() => !isMobile && setHoveredBookKey(bookKey)}
@@ -337,8 +346,8 @@ const FooterBar: React.FC<FooterBarProps> = ({
         }
         onMouseLeave={() => window.innerWidth >= 640 && setHoveredBookKey('')}
       >
-        <MobileFooterBar {...commonProps} />
         <DesktopFooterBar {...commonProps} />
+        <MobileFooterBar {...commonProps} />
       </div>
       {isVisible && needHorizontalScroll && (
         <div className='bg-base-100 pointer-events-none absolute bottom-0 start-0 hidden h-[17px] w-full sm:block' />

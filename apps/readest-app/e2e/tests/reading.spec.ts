@@ -95,11 +95,19 @@ test.describe('Reading', () => {
 
     await reader.goToPage(target);
 
-    // The jump aims at the middle of the target page, so the reported start
-    // of the landed page may be off by one.
+    // Stable locations are independent of screen size. A visible spread can
+    // contain several locations while the footer shows its first one.
     await expect
-      .poll(async () => Math.abs((await reader.readingProgress()) - target))
-      .toBeLessThanOrEqual(1);
+      .poll(() =>
+        reader.foliateView.evaluate((element, pageNumber) => {
+          const view = element as HTMLElement & {
+            lastLocation?: { location?: { current: number; next: number } };
+          };
+          const range = view.lastLocation?.location;
+          return !!range && range.current <= pageNumber - 1 && pageNumber - 1 <= range.next;
+        }, target),
+      )
+      .toBe(true);
     expect(await reader.readingProgress()).not.toBe(startProgress);
   });
 
