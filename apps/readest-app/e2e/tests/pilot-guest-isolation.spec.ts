@@ -6,7 +6,9 @@ import { SAMPLE_EPUB } from '../fixtures/books';
 test.use({ serviceWorkers: 'block' });
 
 test('guest EPUB import and reading work without external browser requests', async ({
-  page, openBook, baseURL,
+  page,
+  openBook,
+  baseURL,
 }, testInfo) => {
   if (!baseURL) throw new Error('Missing baseURL');
   const origin = new URL(baseURL).origin;
@@ -45,7 +47,11 @@ test('guest EPUB import and reading work without external browser requests', asy
     await expect(reader.viewer).toBeVisible();
   } finally {
     await testInfo.attach('blocked-network-attempts.json', {
-      body: JSON.stringify({ externalOrigins: [...blocked].sort(), sameOriginWrites: [...writes].sort() }, null, 2),
+      body: JSON.stringify(
+        { externalOrigins: [...blocked].sort(), sameOriginWrites: [...writes].sort() },
+        null,
+        2,
+      ),
       contentType: 'application/json',
     });
   }
