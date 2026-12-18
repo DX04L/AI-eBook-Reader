@@ -102,7 +102,7 @@ files['OEBPS/style.css'] = strToU8(`h1{text-align:center;margin:1.5em 0 1em}
 h2{font-size:1.1em;margin:1.6em 0 .6em}
 p.v{margin:0 0 .35em;text-indent:0}
 sup{font-size:.65em;color:#888;margin-right:.25em}`);
-files['OEBPS/nav.xhtml'] = strToU8(xhtml('目錄', `<nav epub:type="toc" id="toc"><h1>目錄</h1><ol>${navItems.join('\n')}</ol></nav>`).replace('../style.css', 'style.css').replace(/href="text\//g, 'href="text/'));
+files['OEBPS/nav.xhtml'] = strToU8(xhtml('目錄', `<nav epub:type="toc" id="toc"><h1>目錄</h1><ol>${navItems.join('\n')}</ol></nav>`).replace('../style.css', 'style.css'));
 files['OEBPS/content.opf'] = strToU8(`<?xml version="1.0" encoding="UTF-8"?>
 <package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="uid" xml:lang="zh-Hant">
 <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
