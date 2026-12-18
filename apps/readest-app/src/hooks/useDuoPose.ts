@@ -2,7 +2,13 @@ import { useEffect, useState } from 'react';
 import { useSettingsStore } from '@/store/settingsStore';
 import { useThemeStore } from '@/store/themeStore';
 import { ViewSettings } from '@/types/book';
-import { DuoPose, getDuoPose, getRendererLayout, RendererLayout } from '@/utils/duo';
+import {
+  DuoPose,
+  getDuoPose,
+  getRendererLayout,
+  limitColumnsToOrientation,
+  RendererLayout,
+} from '@/utils/duo';
 import { getReadingScreenInsets, getRecordedScreenInsets } from '@/utils/insets';
 
 const readPose = (isIPhoneDuo: boolean): DuoPose =>
@@ -35,7 +41,11 @@ const readPageWidth = () => {
  */
 export const getCurrentRendererLayout = (viewSettings: ViewSettings): RendererLayout => {
   const { isIPhoneDuo, duoFold } = useThemeStore.getState();
-  return getRendererLayout(viewSettings, readPose(isIPhoneDuo), readPageWidth(), duoFold);
+  return limitColumnsToOrientation(
+    getRendererLayout(viewSettings, readPose(isIPhoneDuo), readPageWidth(), duoFold),
+    window.innerWidth,
+    window.innerHeight,
+  );
 };
 
 /**

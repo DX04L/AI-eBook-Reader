@@ -20,6 +20,8 @@ interface BackgroundTextureSelectorProps {
   /** Which page's background is being edited (issue #5306). */
   scope: BackgroundTextureScope;
   onScopeChange: (scope: BackgroundTextureScope) => void;
+  /** Hide the Library/Reader switch when only one scope can carry an image. */
+  showScopeSwitch?: boolean;
   selectedTextureId: string;
   backgroundOpacity: number;
   backgroundSize: string;
@@ -35,6 +37,7 @@ const BackgroundTextureSelector: React.FC<BackgroundTextureSelectorProps> = ({
   customTextures,
   scope,
   onScopeChange,
+  showScopeSwitch = true,
   selectedTextureId,
   backgroundOpacity,
   backgroundSize,
@@ -52,8 +55,12 @@ const BackgroundTextureSelector: React.FC<BackgroundTextureSelectorProps> = ({
   return (
     <div>
       <div className='mb-2 flex items-center justify-between gap-2'>
-        <SectionTitle>{_('Background Image')}</SectionTitle>
-        <ScopeSwitch label={_('Background Image')} scope={scope} onScopeChange={onScopeChange} />
+        <SectionTitle>
+          {showScopeSwitch ? _('Background Image') : `${_('Background Image')} · ${_('Library')}`}
+        </SectionTitle>
+        {showScopeSwitch && (
+          <ScopeSwitch label={_('Background Image')} scope={scope} onScopeChange={onScopeChange} />
+        )}
       </div>
       <div className='mb-4 grid grid-cols-3 gap-4'>
         {allTextures.map((texture) => (

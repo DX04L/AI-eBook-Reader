@@ -81,3 +81,12 @@ Owner approved the selection-based reading helper: any selectable word/sentence 
 - Independent Cloudflare package check extended to main changes for the assistant, no deploy-request change. TypeScript/build, real browser, LF auth, speech, embedded login and deployment remain pending until check results; do not label as live.
 
 - Pinky-L introduction now only offers 下次再提醒 / 我知道了; neither opens the assistant or navigates. Existing acknowledgement keys retained. No pilot deployment requested by this edit.
+
+## 2026-12-18 Home side panel, reading colours, page layout, Extreme Bible Reading
+Owner request (project thread, 2026-12-18): Google Play Books-like home with a left side panel named "AI eBook Reader"; portrait = side panel + one page, wide = side panel + two pages; white/paper/black reading colour settable from home; themes/background images for home only, reading area plain; a 1–3 month Bible reading plan with check-off and reminders, built as a reusable engine; the full public-domain 和合本.
+- Baseline: main 31ed5f0. Existing features kept: library grid/list, search, import menu, groups/breadcrumbs, select mode, settings, reader, Pinky-L, theme scopes (library/reader).
+- Added: `HomeSidePanel` (Books, Reading Plans, top-level shelves from groups, reading colour swatches that set the reader theme pair). Below `md` it is a drawer opened from a header menu button.
+- Changed (owner-approved): reader never paints a background image; the Theme panel's background picker edits the home scope only. Portrait windows render one column (`limitColumnsToOrientation`), landscape keeps the column setting (default 2).
+- Reading Plan Engine: `src/services/readingPlan/engine.ts` (pure: weighted daily split, status, .ics export), templates in `templates.ts`, local store `aiebook.readingPlans.v1`. Reminders: in-app status plus an .ics calendar file with a daily alarm (Apple/Google Calendar deliver it while the app is closed). Other books can add a template of units.
+- Bible: `public/bible/cuv-bible.epub` built by `scripts/bible/build-cuv-epub.mjs` from scrollmapper/bible_databases `ChiUn.json` (SWORD ChiUn, 1919 CUV Traditional, Public Domain). Segmentation spaces removed; honorific space before 神 kept as U+3000 except at verse start; merged verses shown as ranges.
+- Not done / limits: plans are per browser (no sync, guest pilot); no push notification; plan open jumps by EPUB href in preview mode (progress saves after the first page turn).

@@ -1579,7 +1579,9 @@ const FoliateViewer: React.FC<{
 
   useEffect(() => {
     if (!viewSettings) return;
-    applyBackgroundTexture(envConfig, viewSettings);
+    // AI eBook Reader: the reading area stays a plain colour; background
+    // images belong to the home page only (owner decision 2026-12-18).
+    applyBackgroundTexture(envConfig, { ...viewSettings, backgroundTextureId: 'none' });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     viewSettings?.backgroundTextureId,

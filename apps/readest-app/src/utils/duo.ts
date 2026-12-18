@@ -106,6 +106,17 @@ export const getRendererLayout = (
   };
 };
 
+/**
+ * AI eBook Reader: a portrait window shows one page, a landscape window up to
+ * the reader's column setting (two by default). A stored max inline size taken
+ * on a landscape screen would otherwise split a tall window into two columns.
+ */
+export const limitColumnsToOrientation = (
+  layout: RendererLayout,
+  width: number,
+  height: number,
+): RendererLayout => (height > width ? { ...layout, maxColumnCount: 1 } : layout);
+
 /** Whether the page shows two pages that meet at the spine. */
 export const isRendererSpread = (
   viewSettings: ViewSettings,

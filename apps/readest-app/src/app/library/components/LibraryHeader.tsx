@@ -33,6 +33,8 @@ import LibrarySearchOptionsMenu from './LibrarySearchOptionsMenu';
 import ViewMenu from './ViewMenu';
 
 interface LibraryHeaderProps {
+  /** Opens the home side panel on narrow screens, where it is hidden. */
+  onToggleSidePanel?: () => void;
   isSelectMode: boolean;
   isSelectAll: boolean;
   onPullLibrary: () => void;
@@ -56,6 +58,7 @@ interface LibraryHeaderProps {
 }
 
 const LibraryHeader: React.FC<LibraryHeaderProps> = ({
+  onToggleSidePanel,
   isSelectMode,
   isSelectAll,
   onPullLibrary,
@@ -164,6 +167,16 @@ const LibraryHeader: React.FC<LibraryHeaderProps> = ({
           : {}),
       }}
     >
+      {onToggleSidePanel && (
+        <button
+          type='button'
+          aria-label={_('Menu')}
+          onClick={onToggleSidePanel}
+          className='exclude-title-bar-mousedown btn btn-ghost h-11 min-h-11 w-11 shrink-0 p-0 ms-2 md:hidden'
+        >
+          <MdOutlineMenu size={22} />
+        </button>
+      )}
       <div className='flex w-full items-center justify-between space-x-6 max-[361px]:space-x-2 sm:space-x-12'>
         <div
           ref={searchRef}
