@@ -122,14 +122,20 @@ const GroupItem: React.FC<GroupItemProps> = ({
       >
         <div
           className={clsx(
-            mode === 'grid' && 'flex h-full w-full p-2',
+            // A shelf with a single book shows that cover full-bleed, not as
+            // one small tile of the 2x2 collage.
+            mode === 'grid' &&
+              (group.books.length === 1 ? 'flex h-full w-full' : 'flex h-full w-full p-2'),
             mode === 'list' && 'relative min-w-0 max-w-[85%]',
           )}
         >
           <div
             ref={mode === 'list' ? scrollContainerRef : undefined}
             className={clsx(
-              mode === 'grid' && 'grid w-full grid-cols-2 grid-rows-2 gap-1 overflow-hidden',
+              mode === 'grid' &&
+                (group.books.length === 1
+                  ? 'grid w-full grid-cols-1 grid-rows-1 overflow-hidden'
+                  : 'grid w-full grid-cols-2 grid-rows-2 gap-1 overflow-hidden'),
               mode === 'list' && 'flex h-28 gap-2 overflow-x-auto overflow-y-hidden',
               mode === 'list' ? 'library-list-item' : 'library-grid-item',
             )}
