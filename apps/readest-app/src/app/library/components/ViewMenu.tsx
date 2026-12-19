@@ -23,6 +23,7 @@ import { saveSysSettings } from '@/helpers/settings';
 import { navigateToLibrary } from '@/utils/nav';
 import NumberInput from '@/components/settings/NumberInput';
 import MenuItem from '@/components/MenuItem';
+import ReadingLookControls from './ReadingLookControls';
 import Menu from '@/components/Menu';
 import SortPriorityList from './SortPriorityList';
 import { ensureLibraryGroupByType } from '../utils/libraryUtils';
@@ -220,6 +221,8 @@ const ViewMenu: React.FC<ViewMenuProps> = ({ setIsDropdownOpen }) => {
       style={{ marginRight: appService?.isMobile || window.innerWidth < 640 ? '-40px' : 0 }}
       onCancel={() => setIsDropdownOpen?.(false)}
     >
+      <ReadingLookControls />
+      <hr aria-hidden='true' className='border-base-200 my-1' />
       <MenuItem
         label={_('Bookshelves')}
         buttonClass='min-h-11'

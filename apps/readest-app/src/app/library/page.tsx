@@ -1406,7 +1406,16 @@ const LibraryPageContent = ({ searchParams }: { searchParams: ReadonlyURLSearchP
   useEffect(() => {
     if (!libraryLoaded || bibleMigrationRunning.current) return;
     const bibles = libraryBooks.filter((b) => !b.deletedAt && b.title === BIBLE_BOOK_TITLE);
-    if (bibles.length === 0) return;
+    if (bibles.length === 0) {
+      // First visit on this origin: seed the Bible once. The version key stays
+      // set afterwards, so a Bible the reader deletes on purpose stays deleted.
+      if (localStorage.getItem(BIBLE_VERSION_KEY) !== null) return;
+      bibleMigrationRunning.current = true;
+      handleImportBible()
+        .then(() => pushLibrary())
+        .catch((error) => console.error('Bible seeding failed', error));
+      return;
+    }
     const current = localStorage.getItem(BIBLE_VERSION_KEY) === String(BIBLE_VERSION);
     if (current && bibles.length === 1) return;
     bibleMigrationRunning.current = true;

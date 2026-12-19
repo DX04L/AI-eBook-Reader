@@ -113,3 +113,8 @@ Owner request (project thread, 2026-12-18): Google Play Books-like home with a l
 - Desktop browser right-click menus: book cards (Open, select, group, status, details, Export Book File, Delete), shelves (Open Shelf, select, group, Delete), side-panel nav / Continue Reading / shelf entries.
 - Still using old names on purpose: GitHub repo `DX04L/cozy-reader` until the owner renames it (workflow guards accept both), localStorage key `aiebook.readingPlans.v1`, Bible EPUB identifier, LF cabinet id `ai-ebook-reader`, old Worker origins in the Pinky-L allow-lists until those Workers are deleted.
 - GitHub repo renamed to `DX04L/cozy-reader` by the owner; workflow guards and doc URLs updated (old URLs redirect).
+
+## 2026-12-19 First-load Bible, zh-TW default, View-menu look controls
+- Empty library on a new origin was expected (browser storage is per origin), but the owner wants the Bible present: on first load the bundled 和合本 is imported into the 聖經 shelf once (`cozy.bibleVersion` marks it, so a deliberate delete stays deleted).
+- UI language: default and fallback are zh-TW (i18n no longer follows `navigator`); an existing saved "auto" language is switched to zh-TW once (`cozy.uiLanguageDefault.v1`). Choosing another language in Settings is kept.
+- Reading Background and Chinese Font moved from the side panel to the top-right View menu (`ReadingLookControls.tsx`). Settings menu now says "About Cozy Reader"; the Readest download / premium promos are removed on web.

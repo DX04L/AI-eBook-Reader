@@ -180,7 +180,18 @@ const Providers = ({ children }: { children: React.ReactNode }) => {
         });
         // Consent is final now, so PostHog may start.
         initPostHog();
-        applyUILanguage(globalViewSettings.uiLanguage);
+        // Cozy Reader defaults to Traditional Chinese. A saved empty ("auto")
+        // language is switched to zh-TW once; picking another language in
+        // Settings afterwards is kept.
+        let uiLanguage = globalViewSettings.uiLanguage;
+        if (!uiLanguage && !localStorage.getItem('cozy.uiLanguageDefault.v1')) {
+          localStorage.setItem('cozy.uiLanguageDefault.v1', '1');
+          uiLanguage = 'zh-TW';
+          globalViewSettings.uiLanguage = uiLanguage;
+          // The settings store isn't seeded yet; write through appService.
+          void appService.saveSettings(settings);
+        }
+        applyUILanguage(uiLanguage);
         // Seed the customTextureStore with the disk-loaded textures (preserving
         // their saved ids) so the boot-time applyBackgroundTexture below can
         // resolve a custom textureId. Without this, the store is empty until

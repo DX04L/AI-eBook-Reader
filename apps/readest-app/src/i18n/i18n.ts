@@ -27,7 +27,7 @@ const initI18n = async () => {
         tk: ['ru', 'en'],
         ug: ['ru', 'en'],
         tt: ['ru', 'en'],
-        default: ['en'],
+        default: ['zh-TW', 'en'],
       },
       ns: ['translation'],
       defaultNS: 'translation',
@@ -37,7 +37,7 @@ const initI18n = async () => {
         },
       }),
       detection: {
-        order: ['querystring', 'localStorage', 'navigator'],
+        order: ['querystring', 'localStorage'],
         caches: ['localStorage'],
       },
       keySeparator: false,

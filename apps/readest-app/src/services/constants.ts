@@ -515,7 +515,7 @@ export const DEFAULT_PARAGRAPH_MODE_CONFIG: ParagraphModeConfig = {
 
 export const DEFAULT_VIEW_CONFIG: ViewConfig = {
   sideBarTab: 'toc',
-  uiLanguage: '',
+  uiLanguage: 'zh-TW',
   sortedTOC: false,
   showTOCThumbnails: true,
 
