@@ -1,12 +1,12 @@
 # AI eBook Reader v0.1 | Web baseline
 2026-12-05
-- Source fork: DX04L/AI-eBook-Reader; upstream package version 0.12.26; actual fork base 37e39c7fee97915be61bbf7c5acb53022c271281 (main head at inspection, not asserted identical to release tag).
+- Source fork: DX04L/cozy-reader; upstream package version 0.12.26; actual fork base 37e39c7fee97915be61bbf7c5acb53022c271281 (main head at inspection, not asserted identical to release tag).
 - Pilot branch: pilot/web-baseline. Preserve upstream AGPL and licenses; no product code changed.
 - CI: .github/workflows/pilot-web-baseline.yml, commit a54bf16663cbe5b20e7735cca09deb5ee6f8e58f. Uses upstream pinned actions, Node 24, pnpm lockfile and PDF vendors, upstream Playwright unauthenticated suite; placeholder local service endpoints; no production credentials or deployments. Other external requests may still exist; inspect before using private books.
 - [x] Source fork and push permission verified.
 - [x] Existing Web E2E suite and build scripts identified and reused.
 - [x] Isolated CI workflow committed.
-- [x] Actions enabled and run started: https://github.com/DX04L/AI-eBook-Reader/actions/runs/47538513122.
+- [x] Actions enabled and run started: https://github.com/DX04L/cozy-reader/actions/runs/47538513122.
 - [x] First build: checkout, submodules, Node/pnpm setup, frozen dependencies, PDF vendors, Web build and Chromium install all succeeded for CI commit a54bf16663cbe5b20e7735cca09deb5ee6f8e58f (run 47538513122, job 145731259555).
 - [x] Upstream Playwright: 65 passed, no failed tests, 2 workers, 2.7 min; job completed successfully. Evidence: run 47538513122, job 145731259555, CI commit a54bf16663cbe5b20e7735cca09deb5ee6f8e58f. Desktop Chromium unauthenticated baseline only.
 - [ ] Add mobile viewport tests and multi-format acceptance fixtures for gaps in upstream coverage.
@@ -15,7 +15,7 @@
 - [ ] After baseline passes, change library/reader UI, NoFear page curl, QT annotation UI. Preserve existing engine and data models.
 - [ ] Universal import with authorized DRM compatibility only; see Ideas Incubator.
 Canonical requirements: https://github.com/DX04L/ideas-incubator/blob/main/apps/ai-ebook-reader/TODO.md
-Actions: https://github.com/DX04L/AI-eBook-Reader/actions
+Actions: https://github.com/DX04L/cozy-reader/actions
 Next: validate isolated Cloudflare package; no deployment before account authorization and guest-only privacy review.
 
 ## 2026-12-06 Cloudflare pilot preparation
@@ -33,8 +33,8 @@ Next: validate isolated Cloudflare package; no deployment before account authori
 
 ## 2026-12-06 Deployment and acceptance follow-up
 - Added mobile 390x844 EPUB and synthetic PDF browser tests (commit 345b6d112881e2e16d8a0011bd05f2a2836cf59a; test run 47542861394). Not yet passed. No real books, no account, no product changes.
-- Deployment run: https://github.com/DX04L/AI-eBook-Reader/actions/runs/47542795676
-- Extended tests: https://github.com/DX04L/AI-eBook-Reader/actions/runs/47542861394
+- Deployment run: https://github.com/DX04L/cozy-reader/actions/runs/47542795676
+- Extended tests: https://github.com/DX04L/cozy-reader/actions/runs/47542861394
 
 ## Guest browser isolation acceptance (2026-12-06)
 - [x] Added e2e/tests/pilot-guest-isolation.spec.ts (commit 2a1fcb1dfeb149af2c6b04ab80c28a88adffb6a6). Test blocks external HTTP(S) and same-origin write requests, disables service workers, imports public-domain EPUB, jumps chapters, reloads library and reopens the book. Reports only blocked origins and request method/path. It does not claim server-side egress or untested features are safe.
@@ -106,9 +106,10 @@ Owner request (project thread, 2026-12-18): Google Play Books-like home with a l
 
 ## 2026-12-19 Product name: Cozy Reader
 - Official product name is **Cozy Reader**; "AI eBook Reader" is only the descriptor. Updated: tab title, PWA manifest, Apple web app title, About, side panel, ICS PRODID, workflow names, Worker name `cozy-reader` (URL https://cozy-reader.darren710404.workers.dev/library; the `darren710404` part stays until the owner gets a domain).
-- Kept on purpose: localStorage key `aiebook.readingPlans.v1` (renaming would orphan saved plans) and the Bible EPUB identifier `urn:ai-ebook-reader:cuv-bible-1919-zh-hant` (book identity). Workflow repo guards accept both `DX04L/cozy-reader` and the old `DX04L/AI-eBook-Reader`. Old Workers `ai-ebook-reader-pilot` and `aiebook` are left for the owner to delete in the Cloudflare dashboard.
+- Kept on purpose: localStorage key `aiebook.readingPlans.v1` (renaming would orphan saved plans) and the Bible EPUB identifier `urn:ai-ebook-reader:cuv-bible-1919-zh-hant` (book identity). Workflow repo guards accept both `DX04L/cozy-reader` and the old `DX04L/cozy-reader`. Old Workers `ai-ebook-reader-pilot` and `aiebook` are left for the owner to delete in the Cloudflare dashboard.
 
 ## 2026-12-19 Bible migration and desktop context menus
 - Cause of "old Bible, no new cover": the plan view treated any book titled 和合本聖經 as the Bible, so once an old copy existed it never offered the new EPUB, and each Worker URL has its own browser storage. Fix: `BIBLE_VERSION` in `templates.ts`; on library load, a Bible imported by an older build is deleted and the current EPUB is imported into the 聖經 shelf (once per browser/origin), and duplicates collapse to one. Reading position inside the old Bible copy is not carried over; plan check-offs are stored separately and are kept.
 - Desktop browser right-click menus: book cards (Open, select, group, status, details, Export Book File, Delete), shelves (Open Shelf, select, group, Delete), side-panel nav / Continue Reading / shelf entries.
-- Still using old names on purpose: GitHub repo `DX04L/AI-eBook-Reader` until the owner renames it (workflow guards accept both), localStorage key `aiebook.readingPlans.v1`, Bible EPUB identifier, LF cabinet id `ai-ebook-reader`, old Worker origins in the Pinky-L allow-lists until those Workers are deleted.
+- Still using old names on purpose: GitHub repo `DX04L/cozy-reader` until the owner renames it (workflow guards accept both), localStorage key `aiebook.readingPlans.v1`, Bible EPUB identifier, LF cabinet id `ai-ebook-reader`, old Worker origins in the Pinky-L allow-lists until those Workers are deleted.
+- GitHub repo renamed to `DX04L/cozy-reader` by the owner; workflow guards and doc URLs updated (old URLs redirect).

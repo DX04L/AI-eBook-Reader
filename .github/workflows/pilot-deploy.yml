@@ -12,7 +12,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   deploy:
-    if: (github.repository == 'DX04L/cozy-reader' || github.repository == 'DX04L/AI-eBook-Reader') && github.ref == 'refs/heads/main'
+    if: github.repository == 'DX04L/cozy-reader' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:

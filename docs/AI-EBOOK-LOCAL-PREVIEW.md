@@ -4,8 +4,8 @@
 ## Local (no hosting)
 Use a fresh development checkout of this public fork and the pilot branch. Node.js 24, Git and pnpm 11.1.1 are prerequisites. No Rust/Tauri required.
 ```powershell
-git clone --branch pilot/web-baseline --recurse-submodules https://github.com/DX04L/AI-eBook-Reader.git
-cd AI-eBook-Reader
+git clone --branch pilot/web-baseline --recurse-submodules https://github.com/DX04L/cozy-reader.git
+cd cozy-reader
 pwsh -File ./pilot/start-local.ps1
 ```
 The script follows the same upstream build commands as CI, uses process-only placeholder endpoints, binds the server to 127.0.0.1:3000, and restores the process environment. No account is required for local testing. No private books, login, sync, payment or AI service use until outbound network traffic and private storage are audited. A fresh checkout must not contain personal .env.local credentials. Some upstream code may still request external services; placeholder auth/telemetry endpoints are not a full egress firewall.

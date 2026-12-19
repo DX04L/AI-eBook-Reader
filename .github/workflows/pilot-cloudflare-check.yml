@@ -17,7 +17,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   package:
-    if: (github.repository == 'DX04L/cozy-reader' || github.repository == 'DX04L/AI-eBook-Reader')
+    if: github.repository == 'DX04L/cozy-reader'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
