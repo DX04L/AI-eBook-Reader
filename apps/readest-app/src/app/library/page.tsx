@@ -3,7 +3,7 @@
 import BookshelvesDialog from './components/BookshelvesDialog';
 import HomeSidePanel, { type HomeView } from './components/HomeSidePanel';
 import ReadingPlanView, { usePlanSummary } from './components/ReadingPlanView';
-import { BIBLE_EPUB_URL } from '@/services/readingPlan/templates';
+import { BIBLE_EPUB_URL, BIBLE_GROUP_NAME } from '@/services/readingPlan/templates';
 
 import clsx from 'clsx';
 import * as React from 'react';
@@ -1386,7 +1386,9 @@ const LibraryPageContent = ({ searchParams }: { searchParams: ReadonlyURLSearchP
     if (!res.ok) throw new Error(`Failed to fetch ${BIBLE_EPUB_URL}: ${res.status}`);
     const blob = await res.blob();
     const file = new File([blob], 'cuv-bible.epub', { type: 'application/epub+zip' });
-    await importBooks([{ file }]);
+    // Translations share one Bible shelf, so later versions join 和合本 there.
+    const { id } = useLibraryStore.getState().addGroup(BIBLE_GROUP_NAME);
+    await importBooks([{ file }], id);
   };
 
   const handleImportBooksFromFiles = async () => {
@@ -2108,12 +2110,17 @@ const LibraryPageContent = ({ searchParams }: { searchParams: ReadonlyURLSearchP
           onSelectView={(view) => {
             setHomeView(view);
             setSidePanelOpen(false);
-            if (view === 'books' && currentGroupPath) handleNavigateToPath(undefined);
+            if (view !== 'plan' && currentGroupPath) handleNavigateToPath(undefined);
           }}
           onSelectShelf={(shelf) => {
             setHomeView('books');
             setSidePanelOpen(false);
             handleNavigateToPath(shelf);
+          }}
+          onOpenBook={(book) => navigateToReader(router, [book.hash])}
+          onImport={(anchor) => {
+            setSidePanelOpen(false);
+            setImportMenuAnchor(anchor);
           }}
           className={clsx(
             libraryBgClass,
@@ -2180,7 +2187,7 @@ const LibraryPageContent = ({ searchParams }: { searchParams: ReadonlyURLSearchP
           {showBookshelf && (
             <div
               aria-label={_('Your Bookshelf')}
-              className={clsx('flex min-h-0 grow flex-col', homeView !== 'books' && 'hidden')}
+              className={clsx('flex min-h-0 grow flex-col', homeView === 'plan' && 'hidden')}
             >
               <div
                 ref={containerRef}
@@ -2195,7 +2202,11 @@ const LibraryPageContent = ({ searchParams }: { searchParams: ReadonlyURLSearchP
               >
                 <DropIndicator />
                 <Bookshelf
-                  libraryBooks={libraryBooks}
+                  libraryBooks={
+                    homeView === 'finished'
+                      ? libraryBooks.filter((b) => b.readingStatus === 'finished')
+                      : libraryBooks
+                  }
                   isSelectMode={isSelectMode}
                   isSelectAll={isSelectAll}
                   isSelectNone={isSelectNone}

@@ -5,11 +5,11 @@
 // Source: scrollmapper/bible_databases formats/json/ChiUn.json
 // (SWORD module ChiUn, "License: Public Domain").
 //
-// Usage: node scripts/bible/build-cuv-epub.mjs <ChiUn.json> <out.epub> <plan.json>
+// Usage: node scripts/bible/build-cuv-epub.mjs <ChiUn.json> <out.epub> <plan.json> [cover.jpg]
 import { readFileSync, writeFileSync } from 'node:fs';
 import { zipSync, strToU8 } from 'fflate';
 
-const [src, outEpub, outPlan] = process.argv.slice(2);
+const [src, outEpub, outPlan, coverImage] = process.argv.slice(2);
 if (!src || !outEpub || !outPlan) {
   console.error('usage: build-cuv-epub.mjs <ChiUn.json> <out.epub> <plan.json>');
   process.exit(1);
@@ -103,6 +103,9 @@ h2{font-size:1.1em;margin:1.6em 0 .6em}
 p.v{margin:0 0 .35em;text-indent:0}
 sup{font-size:.65em;color:#888;margin-right:.25em}`);
 files['OEBPS/nav.xhtml'] = strToU8(xhtml('目錄', `<nav epub:type="toc" id="toc"><h1>目錄</h1><ol>${navItems.join('\n')}</ol></nav>`).replace('../style.css', 'style.css'));
+// Optional cover (public/bible/bible-cover.jpg, from scripts/brand/bible-cover.svg).
+// It names no translation: every translation sits under one Bible shelf.
+if (coverImage) files['OEBPS/cover.jpg'] = new Uint8Array(readFileSync(coverImage));
 files['OEBPS/content.opf'] = strToU8(`<?xml version="1.0" encoding="UTF-8"?>
 <package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="uid" xml:lang="zh-Hant">
 <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
@@ -112,11 +115,11 @@ files['OEBPS/content.opf'] = strToU8(`<?xml version="1.0" encoding="UTF-8"?>
 <dc:language>zh-Hant</dc:language>
 <dc:rights>Public Domain (Chinese Union Version, 1919)</dc:rights>
 <dc:source>scrollmapper/bible_databases ChiUn (SWORD)</dc:source>
-<meta property="dcterms:modified">2026-12-18T00:00:00Z</meta>
+<meta property="dcterms:modified">2026-12-18T00:00:00Z</meta>${coverImage ? '\n<meta name="cover" content="cover"/>' : ''}
 </metadata>
 <manifest>
 <item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>
-<item id="css" href="style.css" media-type="text/css"/>
+<item id="css" href="style.css" media-type="text/css"/>${coverImage ? '\n<item id="cover" href="cover.jpg" media-type="image/jpeg" properties="cover-image"/>' : ''}
 ${manifest.join('\n')}
 </manifest>
 <spine>

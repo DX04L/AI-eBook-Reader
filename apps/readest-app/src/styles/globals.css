@@ -1854,3 +1854,38 @@
 [data-native-turn-frozen] foliate-view {
   visibility: hidden;
 }
+
+/* AI eBook Reader: one dialog pattern across the app (Material 3 / Play Books).
+   The shared Pinky-L introduction is vendored with a flat, shadowless card, so
+   it is brought in line with Dialog.tsx here: a dimming scrim, an elevated
+   surface, a centred dialog on wide screens and a bottom sheet on phones.
+   Inline styles in the vendored script need !important to be overridden. */
+dialog[data-pinky-intro]::backdrop {
+  background: rgb(0 0 0 / 0.5);
+}
+dialog[data-pinky-intro] {
+  border: none !important;
+  border-radius: 28px !important;
+  padding: 24px !important;
+  box-shadow:
+    0 8px 12px 6px rgb(0 0 0 / 0.15),
+    0 4px 4px rgb(0 0 0 / 0.3) !important;
+}
+@media (max-width: 639px) {
+  dialog[data-pinky-intro] {
+    inset: auto 0 0 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    border-radius: 28px 28px 0 0 !important;
+    padding: 28px 24px calc(24px + env(safe-area-inset-bottom)) !important;
+    background-image: linear-gradient(rgb(128 128 128 / 0.5), rgb(128 128 128 / 0.5)) !important;
+    background-repeat: no-repeat !important;
+    background-size: 32px 4px !important;
+    background-position: center 12px !important;
+  }
+}
+[data-eink='true'] dialog[data-pinky-intro] {
+  box-shadow: none !important;
+  border: 1px solid currentColor !important;
+}

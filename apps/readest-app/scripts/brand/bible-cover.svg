@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900">
+  <!-- Bible cover for AI eBook Reader: leather-brown binding, gilt title and
+       a ribbon marker. No translation name, since several translations sit
+       under one Bible. Original design, 2026-12-19. -->
+  <defs>
+    <linearGradient id="leather" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#9a4a2b"/>
+      <stop offset="1" stop-color="#5e2613"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f7dc8a"/>
+      <stop offset="1" stop-color="#c8962e"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="900" fill="url(#leather)"/>
+  <rect x="0" y="0" width="54" height="900" fill="#000" opacity=".18"/>
+  <rect x="54" y="0" width="4" height="900" fill="#fff" opacity=".08"/>
+  <rect x="92" y="60" width="472" height="780" rx="10" fill="none" stroke="url(#gold)" stroke-width="3" opacity=".75"/>
+  <rect x="106" y="74" width="444" height="752" rx="6" fill="none" stroke="url(#gold)" stroke-width="1.5" opacity=".55"/>
+  <g fill="url(#gold)" text-anchor="middle">
+    <path d="M318 190h24v52h52v24h-52v112h-24V266h-52v-24h52z"/>
+    <text x="330" y="545" font-family="'Noto Serif TC','Songti TC','PMingLiU',serif" font-size="150" font-weight="700" letter-spacing="18">聖經</text>
+    <text x="330" y="640" font-family="Georgia,'Times New Roman',serif" font-size="46" letter-spacing="10">HOLY BIBLE</text>
+  </g>
+  <path d="M470 840v60l22-18 22 18v-60z" fill="#c62828"/>
+</svg>

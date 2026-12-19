@@ -3062,5 +3062,11 @@
   "Tap again to delete plan and progress": "再按一次刪除計劃與進度",
   "Delete Plan": "刪除計劃",
   "Day {{day}} done": "第 {{day}} 天完成",
-  "Day {{day}}": "第 {{day}} 天"
+  "Day {{day}}": "第 {{day}} 天",
+  "Continue Reading": "繼續閱讀",
+  "Group books into shelves from a book’s menu.": "在書本選單裡可把書加入書架。",
+  "Chinese Font": "中文字體",
+  "Sans (JhengHei-like)": "黑體（正黑）",
+  "Kai": "楷體",
+  "Based on Readest (AGPL-3.0)": "以 Readest 為基礎（AGPL-3.0）"
 }

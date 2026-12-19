@@ -11,17 +11,18 @@ const url = 'https://web.readest.com/';
 // What search results show for web.readest.com, so it names what people search
 // for. The installed apps set their own window titles, and the reader replaces
 // this with the book's title.
-const title = 'Readest Web — Free Online EPUB Reader';
+// AI eBook Reader is a fork of Readest (AGPL-3.0); the About window credits it.
+const title = 'AI eBook Reader';
 const description =
-  'Read EPUB, PDF and other ebooks in your browser with Readest: free, no install, ' +
-  'with highlights, notes and read aloud. Syncs with the Readest apps.';
+  'AI eBook Reader: read EPUB, PDF and other ebooks in your browser, with reading plans, ' +
+  'highlights, notes and read aloud. Based on Readest.';
 const previewImage = 'https://cdn.readest.com/images/open_graph_preview_read_now.png';
 
 export const metadata: Metadata = {
   metadataBase: new URL(url),
   title: {
     default: title,
-    template: '%s | Readest',
+    template: '%s | AI eBook Reader',
   },
   description,
   generator: 'Next.js',
@@ -34,12 +35,16 @@ export const metadata: Metadata = {
     },
   ],
   icons: {
-    icon: [{ url: '/icon.png' }, { url: '/favicon.ico' }],
+    icon: [
+      { url: '/icon.svg', type: 'image/svg+xml' },
+      { url: '/icon.png' },
+      { url: '/favicon.ico' },
+    ],
     apple: [{ url: '/apple-touch-icon.png', sizes: '180x180' }],
   },
   appleWebApp: {
     capable: true,
-    title: 'Readest',
+    title: 'AI eBook Reader',
     statusBarStyle: 'default',
   },
   openGraph: {
