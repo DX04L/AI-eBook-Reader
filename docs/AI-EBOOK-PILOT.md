@@ -103,3 +103,7 @@ Owner request (project thread, 2026-12-18): Google Play Books-like home with a l
 - Pinky-L origin check accepts both old and new origins during the transition.
 - Desktop web: right-click (or Shift+F10) on a book now opens the in-app menu with Delete; actions that need native files or cloud sign-in are hidden on web.
 - Logo v3 (owner feedback): black hexagon with a yellow bookmark on the right side; source `apps/readest-app/scripts/brand/logo.svg`. Apple touch, PWA 192/512 and maskable icons use `logo-touch.svg` (full-bleed yellow tile, mark at 78%, inside the maskable safe zone).
+
+## 2026-12-19 Product name: Cozy Reader
+- Official product name is **Cozy Reader**; "AI eBook Reader" is only the descriptor. Updated: tab title, PWA manifest, Apple web app title, About, side panel, ICS PRODID, workflow names, Worker name `cozy-reader` (URL https://cozy-reader.darren710404.workers.dev/library; the `darren710404` part stays until the owner gets a domain).
+- Kept on purpose: localStorage key `aiebook.readingPlans.v1` (renaming would orphan saved plans) and the Bible EPUB identifier `urn:ai-ebook-reader:cuv-bible-1919-zh-hant` (book identity). Workflow repo guards accept both `DX04L/cozy-reader` and the old `DX04L/AI-eBook-Reader`. Old Workers `ai-ebook-reader-pilot` and `aiebook` are left for the owner to delete in the Cloudflare dashboard.

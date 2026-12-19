@@ -1,4 +1,4 @@
-name: AI eBook Reader - Authorized pilot deployment
+name: Cozy Reader - Authorized pilot deployment
 # Only an explicit change to the request file on main triggers a deploy.
 # Adding this workflow alone must not deploy. No production site or custom domain.
 on:
@@ -8,16 +8,16 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: ai-ebook-reader-pilot-deploy
+  group: cozy-reader-deploy
   cancel-in-progress: false
 jobs:
   deploy:
-    if: github.repository == 'DX04L/AI-eBook-Reader' && github.ref == 'refs/heads/main'
+    if: (github.repository == 'DX04L/cozy-reader' || github.repository == 'DX04L/AI-eBook-Reader') && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
       NEXT_PUBLIC_APP_PLATFORM: web
-      NEXT_PUBLIC_SOURCE_URL: https://github.com/DX04L/AI-eBook-Reader/tree/${{ github.sha }}
+      NEXT_PUBLIC_SOURCE_URL: https://github.com/${{ github.repository }}/tree/${{ github.sha }}
       NEXT_PUBLIC_SUPABASE_URL: https://pilot-auth.invalid
       NEXT_PUBLIC_SUPABASE_ANON_KEY: pilot-local-placeholder-not-a-secret
       NEXT_PUBLIC_API_BASE_URL: https://pilot-api.invalid
@@ -32,8 +32,8 @@ jobs:
           persist-credentials: false
       - name: Confirm explicit isolated pilot request and configuration
         run: |
-          node -e 'const r=require("./pilot/deploy-request.json"); if(r.target!=="aiebook"||r.authorized!==true)process.exit(1)'
-          grep -Fx 'name = "aiebook"' apps/readest-app/wrangler.pilot.toml
+          node -e 'const r=require("./pilot/deploy-request.json"); if(r.target!=="cozy-reader"||r.authorized!==true)process.exit(1)'
+          grep -Fx 'name = "cozy-reader"' apps/readest-app/wrangler.pilot.toml
           if grep -Eq '^\s*\[\[?(routes|triggers|r2_buckets|kv_namespaces|services|analytics_engine_datasets)\b' apps/readest-app/wrangler.pilot.toml; then exit 1; fi
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1

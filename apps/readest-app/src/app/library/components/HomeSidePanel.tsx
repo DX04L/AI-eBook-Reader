@@ -147,7 +147,10 @@ const HomeSidePanel: React.FC<HomeSidePanelProps> = ({
     >
       <div className='flex items-center gap-3 px-6 pb-3 pt-2'>
         <img src='/icon.svg' alt='' className='h-8 w-8 shrink-0' />
-        <span className='truncate text-lg font-semibold'>AI eBook Reader</span>
+        <div className='min-w-0'>
+          <div className='truncate text-lg font-semibold leading-tight'>Cozy Reader</div>
+          <div className='text-base-content/60 truncate text-xs'>AI eBook Reader</div>
+        </div>
       </div>
 
       <div className='px-4 pb-3'>

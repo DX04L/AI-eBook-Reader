@@ -1,5 +1,5 @@
 /**
- * Reading Plan Engine (AI eBook Reader).
+ * Reading Plan Engine (Cozy Reader).
  *
  * Book-agnostic: a template is an ordered list of reading units (chapters,
  * sections, lessons) with a relative weight. The engine splits the units into
@@ -184,7 +184,7 @@ export const buildPlanICS = (plan: ReadingPlan, schedule: PlanDay[], appUrl?: st
   const lines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//AI eBook Reader//Reading Plan//ZH',
+    'PRODID:-//Cozy Reader//Reading Plan//ZH',
     'CALSCALE:GREGORIAN',
     `X-WR-CALNAME:${icsEscape(plan.title)}`,
   ];
@@ -193,7 +193,7 @@ export const buildPlanICS = (plan: ReadingPlan, schedule: PlanDay[], appUrl?: st
     const start = `${date}T${pad(Number(hh))}${pad(Number(mm))}00`;
     lines.push(
       'BEGIN:VEVENT',
-      `UID:${plan.id}-d${day.day}@ai-ebook-reader`,
+      `UID:${plan.id}-d${day.day}@cozy-reader`,
       `DTSTAMP:${stamp}`,
       `DTSTART:${start}`,
       'DURATION:PT30M',

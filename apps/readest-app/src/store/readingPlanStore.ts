@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import type { ReadingPlan } from '@/services/readingPlan/engine';
 
 // Local to this browser for now (guest pilot). Prefixed per the storage-key rule.
+// Key keeps its original prefix on purpose: renaming it would orphan saved plans.
 const STORAGE_KEY = 'aiebook.readingPlans.v1';
 
 const load = (): ReadingPlan[] => {

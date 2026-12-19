@@ -3,7 +3,7 @@ import { expect, test } from '../fixtures/base';
 
 // Synthetic PDF fixture: no personal or copyrighted books are used.
 function makePilotPdf(): Buffer {
-  const stream = 'BT /F1 24 Tf 72 720 Td (AI eBook Reader Pilot) Tj ET\n';
+  const stream = 'BT /F1 24 Tf 72 720 Td (Cozy Reader Pilot) Tj ET\n';
   const objects = [
     '<< /Type /Catalog /Pages 2 0 R >>',
     '<< /Type /Pages /Count 1 /Kids [3 0 R] >>',
@@ -24,7 +24,7 @@ function makePilotPdf(): Buffer {
   return Buffer.from(pdf, 'ascii');
 }
 
-test.describe('AI eBook Reader mobile pilot', () => {
+test.describe('Cozy Reader mobile pilot', () => {
   test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
 
   test('imports and renders EPUB in a phone-sized guest session', async ({ openBook, page }) => {

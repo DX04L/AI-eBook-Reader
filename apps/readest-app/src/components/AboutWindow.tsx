@@ -162,7 +162,7 @@ export const AboutWindow = () => {
               <Image src='/icon.png' alt='App Logo' className='h-20 w-20' width={64} height={64} />
             </div>
             <div className='flex select-text flex-col items-center'>
-              <h2 className='text-2xl font-bold'>AI eBook Reader</h2>
+              <h2 className='text-2xl font-bold'>Cozy Reader</h2>
               <p className='text-neutral-content mb-2 text-xs'>
                 {_('Based on Readest (AGPL-3.0)')}
               </p>

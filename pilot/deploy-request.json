@@ -1,8 +1,8 @@
 {
-  "target": "aiebook",
+  "target": "cozy-reader",
   "authorized": true,
-  "source": "91dbd73",
+  "source": "pending",
   "verification_run": null,
-  "previous_worker_version": "40d9f03c-7773-4b69-a7bc-c40edcd52580",
-  "requested": "2026-12-19 owner request: black and yellow logo v3, bookmark on the side, solid tile for Apple touch icon"
+  "previous_worker_version": null,
+  "requested": "2026-12-19 owner request: product renamed Cozy Reader; Worker cozy-reader (new Worker)"
 }

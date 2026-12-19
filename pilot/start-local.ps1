@@ -1,4 +1,4 @@
-# AI eBook Reader - local baseline preview (PowerShell 7 / Windows)
+# Cozy Reader (AI eBook Reader) - local baseline preview (PowerShell 7 / Windows)
 # Run from this fork. No cloud deployment, no real accounts or private books.
 $ErrorActionPreference = 'Stop'
 function Invoke-Checked {

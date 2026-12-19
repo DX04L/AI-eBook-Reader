@@ -11,10 +11,10 @@ const url = 'https://web.readest.com/';
 // What search results show for web.readest.com, so it names what people search
 // for. The installed apps set their own window titles, and the reader replaces
 // this with the book's title.
-// AI eBook Reader is a fork of Readest (AGPL-3.0); the About window credits it.
-const title = 'AI eBook Reader';
+// Cozy Reader (AI eBook Reader) is a fork of Readest (AGPL-3.0); the About window credits it.
+const title = 'Cozy Reader';
 const description =
-  'AI eBook Reader: read EPUB, PDF and other ebooks in your browser, with reading plans, ' +
+  'Cozy Reader, an AI eBook Reader: read EPUB, PDF and other ebooks in your browser, with reading plans, ' +
   'highlights, notes and read aloud. Based on Readest.';
 const previewImage = 'https://cdn.readest.com/images/open_graph_preview_read_now.png';
 
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(url),
   title: {
     default: title,
-    template: '%s | AI eBook Reader',
+    template: '%s | Cozy Reader',
   },
   description,
   generator: 'Next.js',
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
   },
   appleWebApp: {
     capable: true,
-    title: 'AI eBook Reader',
+    title: 'Cozy Reader',
     statusBarStyle: 'default',
   },
   openGraph: {

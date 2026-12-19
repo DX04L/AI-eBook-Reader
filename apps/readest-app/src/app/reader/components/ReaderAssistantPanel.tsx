@@ -15,6 +15,7 @@ const PINKY_ORIGIN = 'https://linfamily.pages.dev';
 const PINKY_URL = PINKY_ORIGIN + '/pinky/';
 // Old origin kept until the previous Worker is deleted in the Cloudflare dashboard.
 const PILOT_ORIGINS = [
+  'https://cozy-reader.darren710404.workers.dev',
   'https://aiebook.darren710404.workers.dev',
   'https://ai-ebook-reader-pilot.darren710404.workers.dev',
 ];

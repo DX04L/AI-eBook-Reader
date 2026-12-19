@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- AI eBook Reader mark v3 (2026-12-19): black hexagon "book" with a yellow
+  <!-- Cozy Reader mark v3 (2026-12-19): black hexagon "book" with a yellow
        bookmark ribbon on its right side. Transparent background. -->
   <defs><clipPath id="hx"><path d="M256.0 59.0 L426.6 157.5 L426.6 354.5 L256.0 453.0 L85.4 354.5 L85.4 157.5Z"/></clipPath></defs>
   <path d="M256.0 80.0 L408.4 168.0 L408.4 344.0 L256.0 432.0 L103.6 344.0 L103.6 168.0Z" fill="#141414" stroke="#141414" stroke-width="44" stroke-linejoin="round"/>
