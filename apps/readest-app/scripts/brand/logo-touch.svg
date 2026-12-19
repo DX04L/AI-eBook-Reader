@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Apple touch / maskable variant: full-bleed yellow tile, mark at 78%. -->
+  <rect width="512" height="512" fill="#FFC20E"/>
+  <g transform="translate(256 256) scale(0.78) translate(-256 -256)">
+  <defs><clipPath id="hx"><path d="M256.0 59.0 L426.6 157.5 L426.6 354.5 L256.0 453.0 L85.4 354.5 L85.4 157.5Z"/></clipPath></defs>
+  <path d="M256.0 80.0 L408.4 168.0 L408.4 344.0 L256.0 432.0 L103.6 344.0 L103.6 168.0Z" fill="#141414" stroke="#141414" stroke-width="44" stroke-linejoin="round"/>
+  <!-- bookmark ribbon on the right side, hanging from the upper-right edge -->
+  <path clip-path="url(#hx)" fill="#FFC20E" d="M318 40 H382 V322 L350 296 L318 322 Z"/>
+  </g>
+</svg>
