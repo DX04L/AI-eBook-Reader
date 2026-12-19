@@ -1,8 +1,8 @@
 {
   "target": "aiebook",
   "authorized": true,
-  "source": "0535c4e",
+  "source": "91dbd73",
   "verification_run": null,
-  "previous_worker_version": null,
-  "requested": "2026-12-19 owner request: shorter Worker name aiebook (new Worker; old ai-ebook-reader-pilot left for owner to delete) and desktop right-click Delete"
+  "previous_worker_version": "40d9f03c-7773-4b69-a7bc-c40edcd52580",
+  "requested": "2026-12-19 owner request: black and yellow logo v3, bookmark on the side, solid tile for Apple touch icon"
 }
