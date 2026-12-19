@@ -1,8 +1,8 @@
 {
   "target": "cozy-reader",
   "authorized": true,
-  "source": "71bfe52",
+  "source": "cb1f247",
   "verification_run": null,
-  "previous_worker_version": "916eb6f5-fc2a-4142-933e-be88b5c51a01",
-  "requested": "2026-12-19 owner request: migrate old Bible to new cover/shelf, desktop right-click menus"
+  "previous_worker_version": "4100e758-4fef-4022-b392-d3599060de0a",
+  "requested": "2026-12-19 owner request: logo v4 with small hexagon at the top right"
 }
