@@ -107,7 +107,7 @@ export const getRendererLayout = (
 };
 
 /**
- * AI eBook Reader: a portrait window shows one page, a landscape window up to
+ * Cozy Reader: a portrait window shows one page, a landscape window up to
  * the reader's column setting (two by default). A stored max inline size taken
  * on a landscape screen would otherwise split a tall window into two columns.
  */

@@ -71,7 +71,7 @@ const ThemePanel: React.FC<SettingsPanelPanelProp> = ({ bookKey, onRegisterReset
   // or the reader's. The scope defaults to the page the dialog was opened
   // from but is switchable in place, so either can be edited from anywhere.
   const isLibraryContext = !bookKey;
-  // AI eBook Reader: background images apply to the home page only; the
+  // Cozy Reader: background images apply to the home page only; the
   // reader always paints a plain colour, so the picker edits the library scope.
   const [textureScope, setTextureScope] = useState<BackgroundTextureScope>('library');
   // Theme Mode and Theme Color share one scope switch (issue #5945): picking

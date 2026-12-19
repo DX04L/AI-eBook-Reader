@@ -1,8 +1,8 @@
 {
   "target": "cozy-reader",
   "authorized": true,
-  "source": "4e12957",
+  "source": "pending",
   "verification_run": null,
-  "previous_worker_version": null,
-  "requested": "2026-12-19 owner request: product renamed Cozy Reader; Worker cozy-reader (new Worker)"
+  "previous_worker_version": "916eb6f5-fc2a-4142-933e-be88b5c51a01",
+  "requested": "2026-12-19 owner request: migrate old Bible to new cover/shelf, desktop right-click menus"
 }

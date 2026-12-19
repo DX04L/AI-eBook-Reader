@@ -1,5 +1,5 @@
 import clsx from 'clsx';
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import {
   MdAdd,
   MdOutlineCollectionsBookmark,
@@ -13,6 +13,7 @@ import { useThemeStore } from '@/store/themeStore';
 import { useSettingsStore } from '@/store/settingsStore';
 import { saveSysSettings } from '@/helpers/settings';
 import BookCover from '@/components/BookCover';
+import BookContextMenuPopup, { type BookContextMenuItem } from './BookContextMenuPopup';
 import type { ThemeMode } from '@/styles/themes';
 
 export type HomeView = 'books' | 'plan' | 'finished';
@@ -47,6 +48,7 @@ interface HomeSidePanelProps {
   onSelectShelf: (shelf: string) => void;
   onOpenBook: (book: Book) => void;
   onImport: (anchor: HTMLElement) => void;
+  onShowDetails?: (book: Book) => void;
   className?: string;
 }
 
@@ -56,10 +58,12 @@ const NavItem: React.FC<{
   trailing?: React.ReactNode;
   active?: boolean;
   onClick: () => void;
-}> = ({ icon, label, trailing, active, onClick }) => (
+  onContextMenu?: (e: React.MouseEvent) => void;
+}> = ({ icon, label, trailing, active, onClick, onContextMenu }) => (
   <button
     type='button'
     onClick={onClick}
+    onContextMenu={onContextMenu}
     aria-current={active ? 'page' : undefined}
     className={clsx(
       'flex min-h-11 w-full items-center gap-4 rounded-e-full py-1.5 pe-4 ps-6 text-start text-sm',
@@ -101,6 +105,7 @@ const HomeSidePanel: React.FC<HomeSidePanelProps> = ({
   onSelectShelf,
   onOpenBook,
   onImport,
+  onShowDetails,
   className,
 }) => {
   const _ = useTranslation();
@@ -110,6 +115,16 @@ const HomeSidePanel: React.FC<HomeSidePanelProps> = ({
   const setScopedThemeColor = useThemeStore((s) => s.setScopedThemeColor);
   const setScopedThemeMode = useThemeStore((s) => s.setScopedThemeMode);
   const settings = useSettingsStore((s) => s.settings);
+
+  // Desktop right-click menus (Play Books / Material convention): the same
+  // in-app popup the bookshelf uses, so keyboard and pointer behave alike.
+  const [menu, setMenu] = useState<{ x: number; y: number; items: BookContextMenuItem[] } | null>(
+    null,
+  );
+  const menuFor = (items: BookContextMenuItem[]) => (e: React.MouseEvent) => {
+    e.preventDefault();
+    setMenu({ x: e.clientX, y: e.clientY, items });
+  };
   const cjkFont = settings.globalViewSettings?.defaultCJKFont;
 
   const liveBooks = useMemo(() => books.filter((b) => !b.deletedAt), [books]);
@@ -170,6 +185,7 @@ const HomeSidePanel: React.FC<HomeSidePanelProps> = ({
         trailing={liveBooks.length}
         active={view === 'books' && !activeShelf}
         onClick={() => onSelectView('books')}
+        onContextMenu={menuFor([{ text: _('Open'), action: () => onSelectView('books') }])}
       />
       <NavItem
         icon={<MdOutlineEventNote />}
@@ -177,6 +193,7 @@ const HomeSidePanel: React.FC<HomeSidePanelProps> = ({
         trailing={planBadge}
         active={view === 'plan'}
         onClick={() => onSelectView('plan')}
+        onContextMenu={menuFor([{ text: _('Open'), action: () => onSelectView('plan') }])}
       />
       <NavItem
         icon={<MdOutlineDoneAll />}
@@ -184,6 +201,7 @@ const HomeSidePanel: React.FC<HomeSidePanelProps> = ({
         trailing={finishedCount}
         active={view === 'finished'}
         onClick={() => onSelectView('finished')}
+        onContextMenu={menuFor([{ text: _('Open'), action: () => onSelectView('finished') }])}
       />
 
       {recent.length > 0 && (
@@ -196,6 +214,12 @@ const HomeSidePanel: React.FC<HomeSidePanelProps> = ({
               label={book.title}
               trailing={percentOf(book) != null ? `${percentOf(book)}%` : null}
               onClick={() => onOpenBook(book)}
+              onContextMenu={menuFor([
+                { text: _('Open'), action: () => onOpenBook(book) },
+                ...(onShowDetails
+                  ? [{ text: _('Show Book Details'), action: () => onShowDetails(book) }]
+                  : []),
+              ])}
             />
           ))}
         </>
@@ -211,6 +235,7 @@ const HomeSidePanel: React.FC<HomeSidePanelProps> = ({
             trailing={shelfBooks.length}
             active={view === 'books' && activeShelf === name}
             onClick={() => onSelectShelf(name)}
+            onContextMenu={menuFor([{ text: _('Open Shelf'), action: () => onSelectShelf(name) }])}
           />
         ))
       ) : (
@@ -275,6 +300,13 @@ const HomeSidePanel: React.FC<HomeSidePanelProps> = ({
           </div>
         </div>
       </div>
+      {menu && (
+        <BookContextMenuPopup
+          position={{ x: menu.x, y: menu.y }}
+          items={menu.items}
+          onClose={() => setMenu(null)}
+        />
+      )}
     </nav>
   );
 };

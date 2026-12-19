@@ -391,7 +391,7 @@ export const DEFAULT_BOOK_FONT: BookFont = {
   monospaceFont: 'Consolas',
   ignorePublisherFonts: [],
   defaultFont: 'Serif',
-  // AI eBook Reader: a sans CJK default close to Microsoft JhengHei (owner, 2026-12-19).
+  // Cozy Reader: a sans CJK default close to Microsoft JhengHei (owner, 2026-12-19).
   defaultCJKFont: 'Noto Sans TC',
   defaultFontSize: 16,
   minimumFontSize: 8,

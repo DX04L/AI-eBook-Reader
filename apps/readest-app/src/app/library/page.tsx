@@ -3,7 +3,13 @@
 import BookshelvesDialog from './components/BookshelvesDialog';
 import HomeSidePanel, { type HomeView } from './components/HomeSidePanel';
 import ReadingPlanView, { usePlanSummary } from './components/ReadingPlanView';
-import { BIBLE_EPUB_URL, BIBLE_GROUP_NAME } from '@/services/readingPlan/templates';
+import {
+  BIBLE_BOOK_TITLE,
+  BIBLE_EPUB_URL,
+  BIBLE_GROUP_NAME,
+  BIBLE_VERSION,
+  BIBLE_VERSION_KEY,
+} from '@/services/readingPlan/templates';
 
 import clsx from 'clsx';
 import * as React from 'react';
@@ -1389,7 +1395,37 @@ const LibraryPageContent = ({ searchParams }: { searchParams: ReadonlyURLSearchP
     // Translations share one Bible shelf, so later versions join 和合本 there.
     const { id } = useLibraryStore.getState().addGroup(BIBLE_GROUP_NAME);
     await importBooks([{ file }], id);
+    localStorage.setItem(BIBLE_VERSION_KEY, String(BIBLE_VERSION));
   };
+
+  // One-time migration: a Bible imported by an earlier build keeps its old
+  // cover and sits outside the Bible shelf, and the plan view then thinks the
+  // Bible is already present. Replace every old copy with the current EPUB and
+  // collapse duplicates. Runs once per browser (and per origin).
+  const bibleMigrationRunning = useRef(false);
+  useEffect(() => {
+    if (!libraryLoaded || bibleMigrationRunning.current) return;
+    const bibles = libraryBooks.filter((b) => !b.deletedAt && b.title === BIBLE_BOOK_TITLE);
+    if (bibles.length === 0) return;
+    const current = localStorage.getItem(BIBLE_VERSION_KEY) === String(BIBLE_VERSION);
+    if (current && bibles.length === 1) return;
+    bibleMigrationRunning.current = true;
+    (async () => {
+      try {
+        const keep = current
+          ? [...bibles].sort((a, b) => (b.createdAt ?? 0) - (a.createdAt ?? 0))[0]
+          : null;
+        for (const book of bibles) {
+          if (book !== keep) await handleBookDelete('both')(book, false);
+        }
+        if (!current) await handleImportBible();
+        pushLibrary();
+      } catch (error) {
+        console.error('Bible migration failed', error);
+      }
+    })();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [libraryLoaded, libraryBooks]);
 
   const handleImportBooksFromFiles = async () => {
     setIsSelectMode(false);
@@ -2102,6 +2138,7 @@ const LibraryPageContent = ({ searchParams }: { searchParams: ReadonlyURLSearchP
         )}
         <HomeSidePanel
           books={libraryBooks}
+          onShowDetails={(book) => setShowDetailsBook(book)}
           view={homeView}
           activeShelf={homeView === 'books' ? (currentGroupPath?.split('/')[0] ?? null) : null}
           planBadge={

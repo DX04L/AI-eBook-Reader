@@ -1855,7 +1855,7 @@
   visibility: hidden;
 }
 
-/* AI eBook Reader: one dialog pattern across the app (Material 3 / Play Books).
+/* Cozy Reader: one dialog pattern across the app (Material 3 / Play Books).
    The shared Pinky-L introduction is vendored with a flat, shadowless card, so
    it is brought in line with Dialog.tsx here: a dimming scrim, an elevated
    surface, a centred dialog on wide screens and a bottom sheet on phones.

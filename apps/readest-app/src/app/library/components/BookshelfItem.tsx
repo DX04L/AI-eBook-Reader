@@ -304,15 +304,42 @@ const BookshelfItem: React.FC<BookshelfItemProps> = ({
         },
       },
     };
-    // AI eBook Reader (web): no local file reveal or cloud transfers in the
+    // Cozy Reader (web): no local file reveal or cloud transfers in the
     // guest pilot, so the browser menu keeps only actions that work there.
     const webUnsupported: BookContextMenuItemId[] = ['showInFinder', 'download', 'upload', 'share'];
-    return getBookContextMenuItemIds(book, {
+    const items = getBookContextMenuItemIds(book, {
       localSend: isTauriAppPlatform() && isLocalSendEnabled(),
       absOffline: isTauriAppPlatform(),
     })
       .filter((id) => !(useWebContextMenu && webUnsupported.includes(id)))
       .map((id) => itemOptions[id]);
+    if (!useWebContextMenu) return items;
+    // Desktop browser menu: Open first, and a file export (the browser's
+    // stand-in for "Send") just above Delete.
+    const exportItem: BookContextMenuItem = {
+      text: _('Export Book File'),
+      action: async () => {
+        try {
+          const { file } = await appService!.loadBookContent(book);
+          await appService!.saveFile(file.name, await file.arrayBuffer(), {
+            mimeType: file.type || 'application/octet-stream',
+          });
+        } catch (err) {
+          console.error('Failed to export book file:', err);
+          eventDispatcher.dispatch('toast', {
+            type: 'error',
+            message: _('Failed to export book'),
+            timeout: 2500,
+          });
+        }
+      },
+    };
+    return [
+      { text: _('Open'), action: async () => handleOpenItem() },
+      ...items.slice(0, -1),
+      exportItem,
+      items[items.length - 1]!,
+    ];
   };
 
   const buildGroupMenuItems = (group: BooksGroup): BookContextMenuItem[] => {
@@ -351,7 +378,14 @@ const BookshelfItem: React.FC<BookshelfItemProps> = ({
   };
 
   const buildMenuItems = () =>
-    'format' in item ? buildBookMenuItems(item as Book) : buildGroupMenuItems(item as BooksGroup);
+    'format' in item
+      ? buildBookMenuItems(item as Book)
+      : [
+          ...(useWebContextMenu
+            ? [{ text: _('Open Shelf'), action: async () => handleOpenItem() }]
+            : []),
+          ...buildGroupMenuItems(item as BooksGroup),
+        ];
 
   // In-app fallback for the native context menu: GTK3 menus popped over
   // Wayland after the trigger button was already released (a touchpad
