@@ -1,5 +1,5 @@
 # Isolated guest-only pilot, not the upstream production configuration.
-name = "ai-ebook-reader-pilot"
+name = "aiebook"
 main = ".open-next/worker.js"
 compatibility_date = "2026-04-10"
 compatibility_flags = ["nodejs_compat"]

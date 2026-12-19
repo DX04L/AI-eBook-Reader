@@ -184,6 +184,10 @@ const BookshelfItem: React.FC<BookshelfItemProps> = ({
     [isSelectMode, handleLibraryNavigation],
   );
 
+  // Desktop browsers get the in-app context menu (right-click / Shift+F10),
+  // so Delete and the other book actions are discoverable without Select mode.
+  const useWebContextMenu = appService?.appPlatform === 'web' && !appService.isMobile;
+
   const buildBookMenuItems = (book: Book): BookContextMenuItem[] => {
     const osPlatform = getOSPlatform();
     const fileRevealLabel =
@@ -300,10 +304,15 @@ const BookshelfItem: React.FC<BookshelfItemProps> = ({
         },
       },
     };
+    // AI eBook Reader (web): no local file reveal or cloud transfers in the
+    // guest pilot, so the browser menu keeps only actions that work there.
+    const webUnsupported: BookContextMenuItemId[] = ['showInFinder', 'download', 'upload', 'share'];
     return getBookContextMenuItemIds(book, {
       localSend: isTauriAppPlatform() && isLocalSendEnabled(),
       absOffline: isTauriAppPlatform(),
-    }).map((id) => itemOptions[id]);
+    })
+      .filter((id) => !(useWebContextMenu && webUnsupported.includes(id)))
+      .map((id) => itemOptions[id]);
   };
 
   const buildGroupMenuItems = (group: BooksGroup): BookContextMenuItem[] => {
@@ -414,6 +423,10 @@ const BookshelfItem: React.FC<BookshelfItemProps> = ({
   // eslint-disable-next-line react-hooks/exhaustive-deps
   const handleContextMenu = useCallback(
     throttle(async (position: { x: number; y: number }) => {
+      if (useWebContextMenu) {
+        setInAppMenuPosition(position);
+        return;
+      }
       if (!appService?.hasContextMenu) return;
       if (appService.isLinuxApp) {
         setInAppMenuPosition(position);
@@ -440,7 +453,7 @@ const BookshelfItem: React.FC<BookshelfItemProps> = ({
     },
     suppressTouchContextMenu: appService?.appPlatform === 'web',
     onContextMenu: (e) => {
-      if (appService?.hasContextMenu) {
+      if (appService?.hasContextMenu || useWebContextMenu) {
         handleContextMenu({ x: e.clientX, y: e.clientY });
       } else if (appService?.isAndroidApp) {
         handleSelectItem();

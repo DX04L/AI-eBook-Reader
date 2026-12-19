@@ -97,3 +97,8 @@ Owner request (project thread, 2026-12-18): Google Play Books-like home with a l
 - Branding: tab title, PWA manifest, Apple web app title and About now say AI eBook Reader; About credits Readest (AGPL-3.0).
 - Logo (draft): hexagon with open book and spark, `scripts/brand/logo.svg` → icon.svg, icon.png, icon-192/512, apple-touch-icon (180), favicon.ico. Also added to the LF app cabinet (owner only).
 - Bible: cover `scripts/brand/bible-cover.svg` → `public/bible/bible-cover.jpg`, embedded in the EPUB. It names no translation; the Bible is imported into a 聖經 shelf so later translations join it. A copy imported before this change has no cover and sits outside the shelf: delete it and press Add to Library again.
+
+## 2026-12-19 Shorter Worker name and desktop delete menu
+- Worker renamed `ai-ebook-reader-pilot` -> `aiebook` (owner approved breaking the old URL). New URL: https://aiebook.darren710404.workers.dev/library. Wrangler deploys a new Worker; the old Worker keeps serving until the owner deletes it in the Cloudflare dashboard. Same Actions secrets, no account-level change by Claude.
+- Pinky-L origin check accepts both old and new origins during the transition.
+- Desktop web: right-click (or Shift+F10) on a book now opens the in-app menu with Delete; actions that need native files or cloud sign-in are hidden on web.

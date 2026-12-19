@@ -13,7 +13,11 @@ import {
 
 const PINKY_ORIGIN = 'https://linfamily.pages.dev';
 const PINKY_URL = PINKY_ORIGIN + '/pinky/';
-const PILOT_ORIGIN = 'https://ai-ebook-reader-pilot.darren710404.workers.dev';
+// Old origin kept until the previous Worker is deleted in the Cloudflare dashboard.
+const PILOT_ORIGINS = [
+  'https://aiebook.darren710404.workers.dev',
+  'https://ai-ebook-reader-pilot.darren710404.workers.dev',
+];
 type PinkyIntro = {
   show: (options: {
     app: string;
@@ -140,7 +144,7 @@ export default function ReaderAssistantPanel({
             <button
               className='btn btn-primary w-full'
               onClick={() => {
-                if (window.location.origin !== PILOT_ORIGIN) {
+                if (!PILOT_ORIGINS.includes(window.location.origin)) {
                   window.open(PINKY_URL, '_blank', 'noopener,noreferrer');
                   return;
                 }
