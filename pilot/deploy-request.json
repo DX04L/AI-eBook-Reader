@@ -1,8 +1,8 @@
 {
-  "target": "ai-ebook-reader-pilot",
+  "target": "aiebook",
   "authorized": true,
-  "source": "6157788",
+  "source": "0535c4e",
   "verification_run": null,
-  "previous_worker_version": "1a08ffff-8a97-4cc6-a1e2-4c61f94f8a2f",
-  "requested": "2026-12-19 owner request: Bible cover v2 and hexagon logo with bookmark"
+  "previous_worker_version": null,
+  "requested": "2026-12-19 owner request: shorter Worker name aiebook (new Worker; old ai-ebook-reader-pilot left for owner to delete) and desktop right-click Delete"
 }
