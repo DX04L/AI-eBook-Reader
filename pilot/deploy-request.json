@@ -1,8 +1,8 @@
 {
   "target": "ai-ebook-reader-pilot",
   "authorized": true,
-  "source": "55cc8cb",
+  "source": "6157788",
   "verification_run": null,
-  "previous_worker_version": "e1bcb127-bccf-4a67-9baa-19010791b3c0",
-  "requested": "2026-12-19 owner request: dialog pattern, side panel, fonts, branding, logo, Bible cover"
+  "previous_worker_version": "1a08ffff-8a97-4cc6-a1e2-4c61f94f8a2f",
+  "requested": "2026-12-19 owner request: Bible cover v2 and hexagon logo with bookmark"
 }
