@@ -1,8 +1,8 @@
 {
   "target": "cozy-reader",
   "authorized": true,
-  "source": "198ee15",
+  "source": "c073644",
   "verification_run": null,
-  "previous_worker_version": "4100e758-4fef-4022-b392-d3599060de0a",
-  "requested": "2026-12-19 owner request: seed Bible on first load, default zh-TW UI, reading background/font in the View menu"
+  "previous_worker_version": "7845ded7-ffb2-45ab-9fd3-037521ed8c8d",
+  "requested": "2026-12-19 owner request: portrait Bible cover so library cards show it whole; Bible version 4 migration"
 }
