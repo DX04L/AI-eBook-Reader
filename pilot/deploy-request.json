@@ -1,7 +1,7 @@
 {
   "target": "cozy-reader",
   "authorized": true,
-  "source": "pending",
+  "source": "4e12957",
   "verification_run": null,
   "previous_worker_version": null,
   "requested": "2026-12-19 owner request: product renamed Cozy Reader; Worker cozy-reader (new Worker)"
