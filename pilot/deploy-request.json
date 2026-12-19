@@ -1,8 +1,8 @@
 {
   "target": "cozy-reader",
   "authorized": true,
-  "source": "cb1f247",
+  "source": "198ee15",
   "verification_run": null,
   "previous_worker_version": "4100e758-4fef-4022-b392-d3599060de0a",
-  "requested": "2026-12-19 owner request: logo v4 with small hexagon at the top right"
+  "requested": "2026-12-19 owner request: seed Bible on first load, default zh-TW UI, reading background/font in the View menu"
 }
