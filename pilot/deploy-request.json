@@ -1,8 +1,8 @@
 {
   "target": "ai-ebook-reader-pilot",
   "authorized": true,
-  "source": "7097d6e37fae47901cbd3d2f8bdb97f7f9a45812",
-  "verification_run": 50336461933,
-  "previous_worker_version": "3c473931-b432-4d0b-9868-f4647d2042b2",
-  "requested": "2026-12-18 owner request: home side panel, reading colours, Extreme Bible Reading"
+  "source": "55cc8cb",
+  "verification_run": null,
+  "previous_worker_version": "e1bcb127-bccf-4a67-9baa-19010791b3c0",
+  "requested": "2026-12-19 owner request: dialog pattern, side panel, fonts, branding, logo, Bible cover"
 }
