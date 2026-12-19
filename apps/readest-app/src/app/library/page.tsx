@@ -1388,7 +1388,10 @@ const LibraryPageContent = ({ searchParams }: { searchParams: ReadonlyURLSearchP
 
   // One-click import of the bundled public-domain 和合本 EPUB for reading plans.
   const handleImportBible = async () => {
-    const res = await fetch(BIBLE_EPUB_URL);
+    // `no-store` skips the service worker's runtime cache: its network-first
+    // rule falls back to the saved copy when the 1.4 MB file takes over 3 s,
+    // which would re-import an outdated cover. The version query busts HTTP caches.
+    const res = await fetch(`${BIBLE_EPUB_URL}?v=${BIBLE_VERSION}`, { cache: 'no-store' });
     if (!res.ok) throw new Error(`Failed to fetch ${BIBLE_EPUB_URL}: ${res.status}`);
     const blob = await res.blob();
     const file = new File([blob], 'cuv-bible.epub', { type: 'application/epub+zip' });
