@@ -1,8 +1,8 @@
 {
   "target": "cozy-reader",
   "authorized": true,
-  "source": "c073644",
+  "source": "f5bd303",
   "verification_run": null,
-  "previous_worker_version": "7845ded7-ffb2-45ab-9fd3-037521ed8c8d",
-  "requested": "2026-12-19 owner request: portrait Bible cover so library cards show it whole; Bible version 4 migration"
+  "previous_worker_version": "228a9c2c-f72a-4311-87e6-97b06b1a3c29",
+  "requested": "2026-12-19 owner request: Bible cover v4 from owner reference (HOLY/BIBLE under cross), single-book shelf cover fills the card"
 }
